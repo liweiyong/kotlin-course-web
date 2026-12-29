@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="300" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">object 单例与 Java 静态工具的对照</text><rect x="30" y="60" width="350" height="60" class="box"/>
+<text x="205.0" y="82" class="k" text-anchor="middle">Kotlin object IdGenerator</text>
+<text x="205.0" y="109" class="l" text-anchor="middle">编译期唯一实例 + 可持有状态</text>
+<rect x="450" y="60" width="380" height="60" class="boxg"/>
+<text x="640.0" y="82" class="s" text-anchor="middle">Java 静态工具类</text>
+<text x="640.0" y="109" class="l" text-anchor="middle">静态方法集合 + 静态字段</text>
+<rect x="30" y="180" width="800" height="58" class="boxr"/>
+<text x="430.0" y="214" class="s" text-anchor="middle">风险提示：单例中的 var 状态被所有调用方共享，并发场景需谨慎</text>
+<text x="30" y="270" class="l">适合单例的场景：计数器、配置中心、无状态工具；不适合保存用户私有数据。</text>
+<text x="25" y="286" class="l">元素为 2 个对照框与 1 个风险提示框；无连线。</text>
+</svg>

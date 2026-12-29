@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="310" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">可空类型与安全调用链</text><rect x="25" y="60" width="170" height="54" class="box"/>
+<text x="110.0" y="82" class="k" text-anchor="middle">String 非空</text>
+<text x="110.0" y="103" class="l" text-anchor="middle">一定不能是 null</text>
+<rect x="235" y="60" width="170" height="54" class="boxg"/>
+<text x="320.0" y="82" class="s" text-anchor="middle">String? 可空</text>
+<text x="320.0" y="103" class="l" text-anchor="middle">可能是 null</text>
+<rect x="445" y="60" width="170" height="54" class="box"/>
+<text x="530.0" y="82" class="k" text-anchor="middle">?. 安全调用</text>
+<text x="530.0" y="103" class="l" text-anchor="middle">为 null 则跳过</text>
+<rect x="655" y="60" width="180" height="54" class="box"/>
+<text x="745.0" y="82" class="k" text-anchor="middle">?: Elvis</text>
+<text x="745.0" y="103" class="l" text-anchor="middle">为 null 给默认值</text>
+<rect x="235" y="170" width="590" height="54" class="box"/>
+<text x="530.0" y="192" class="k" text-anchor="middle">name?.trim()?.uppercase() ?: "匿名"</text>
+<text x="530.0" y="213" class="l" text-anchor="middle">任一环节为 null 直接走兜底</text>
+<path d="M195,87 L233,87" class="arrg"/>
+<path d="M405,87 L443,87" class="arr"/>
+<path d="M615,87 L653,87" class="arr"/>
+<path d="M740,114 C740,145 530,145 530,168" class="arrg"/>
+<text x="25" y="270" class="w">!! 是反向操作：强行断言非空，失败时抛 KotlinNullPointerException。</text>
+<text x="25" y="296" class="l">元素为类型与安全操作框及一条调用链；箭头表示处理流向。</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="320" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">Kotlin/JVM 工程结构与各文件职责</text><rect x="25" y="60" width="230" height="54" class="box"/>
+<text x="140.0" y="82" class="k" text-anchor="middle">settings.gradle.kts</text>
+<text x="140.0" y="103" class="l" text-anchor="middle">声明工程名与子模块</text>
+<rect x="275" y="60" width="265" height="54" class="box"/>
+<text x="407.5" y="82" class="k" text-anchor="middle">build.gradle.kts</text>
+<text x="407.5" y="103" class="l" text-anchor="middle">插件 / 依赖 / 运行配置</text>
+<rect x="560" y="60" width="270" height="54" class="boxg"/>
+<text x="695.0" y="82" class="s" text-anchor="middle">gradle-wrapper.properties</text>
+<text x="695.0" y="103" class="l" text-anchor="middle">锁定 Gradle 9.6.0</text>
+<rect x="60" y="165" width="330" height="58" class="box"/>
+<text x="225.0" y="187" class="k" text-anchor="middle">src/main/kotlin/Main.kt</text>
+<text x="225.0" y="212" class="l" text-anchor="middle">程序入口 fun main()</text>
+<rect x="430" y="165" width="370" height="58" class="boxg"/>
+<text x="615.0" y="187" class="s" text-anchor="middle">src/test/kotlin/MainTest.kt</text>
+<text x="615.0" y="212" class="l" text-anchor="middle">JUnit 测试，验证行为</text>
+<rect x="60" y="245" width="740" height="44" class="boxg"/>
+<text x="430.0" y="272" class="s" text-anchor="middle">Test → 编译通过 → 运行输出 → 提交 Git：五步法闭环</text>
+<path d="M255,87 L273,87" class="arr"/>
+<path d="M540,87 L558,87" class="arrg"/>
+<path d="M225,114 L225,163" class="arr"/>
+<path d="M615,114 L615,163" class="arrg"/>
+<text x="25" y="306" class="l">元素为 6 个文件/流程方框；箭头表示从配置到源码再到验证的顺序。</text>
+</svg>

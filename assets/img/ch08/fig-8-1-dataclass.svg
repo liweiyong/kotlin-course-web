@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="300" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">数据类自动生成的五个成员</text><rect x="30" y="60" width="250" height="58" class="box"/>
+<text x="155.0" y="82" class="k" text-anchor="middle">data class User(val n, val p)</text>
+<text x="155.0" y="107" class="l" text-anchor="middle">一行定义</text>
+<rect x="330" y="45" width="240" height="40" class="boxg"/>
+<text x="450.0" y="70" class="s" text-anchor="middle">toString() → User(n=..., p=...)</text>
+<rect x="330" y="92" width="240" height="40" class="boxg"/>
+<text x="450.0" y="117" class="s" text-anchor="middle">equals() / hashCode()</text>
+<rect x="330" y="139" width="240" height="40" class="boxg"/>
+<text x="450.0" y="164" class="s" text-anchor="middle">copy(...) → 局部修改副本</text>
+<rect x="330" y="186" width="240" height="40" class="boxg"/>
+<text x="450.0" y="211" class="s" text-anchor="middle">component1/2 → 解构</text>
+<path d="M280,88 L328,65" class="arr"/>
+<path d="M280,88 L328,112" class="arr"/>
+<path d="M280,88 L328,159" class="arr"/>
+<path d="M280,88 L328,206" class="arr"/>
+<text x="30" y="265" class="w">限制：主构造至少一个参数，参数须 val/var，不能是 abstract/open/sealed。</text>
+<text x="25" y="286" class="l">元素为数据类定义框与 4 个生成成员框；箭头表示“自动生成”关系。</text>
+</svg>

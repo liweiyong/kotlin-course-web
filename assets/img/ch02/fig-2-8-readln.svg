@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="320" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">readln() 输入流与校验分支</text>
+<rect x="30" y="65" width="140" height="54" class="boxg"/><text x="100" y="88" class="k" text-anchor="middle">键盘输入一行</text><text x="100" y="107" class="l" text-anchor="middle">以回车结束</text>
+<rect x="220" y="65" width="160" height="54" class="box"/><text x="300" y="88" class="k" text-anchor="middle">readln()</text><text x="300" y="107" class="l" text-anchor="middle">返回非空 String</text>
+<rect x="430" y="65" width="160" height="54" class="box"/><text x="510" y="88" class="k" text-anchor="middle">toIntOrNull()</text><text x="510" y="107" class="l" text-anchor="middle">转换失败返回 null</text>
+<rect x="650" y="45" width="180" height="50" class="box"/><text x="740" y="75" class="k" text-anchor="middle">null 或 ≤ 0 → 提示重输</text>
+<rect x="650" y="115" width="180" height="50" class="box"/><text x="740" y="145" class="k" text-anchor="middle">合法 → 继续计算</text>
+<path d="M170,92 L218,92" class="arr"/><path d="M380,92 L428,92" class="arr"/>
+<path d="M590,88 C620,88 620,70 648,70" class="arr"/><path d="M590,95 C620,95 620,140 648,140" class="arr"/>
+<rect x="220" y="205" width="370" height="70" class="boxr"/><text x="240" y="230" class="w">反例：readlnOrNull() 得到 String?</text>
+<text x="240" y="256" class="l">直接 .toInt() 会报"只允许安全调用或非空断言"</text>
+<text x="30" y="300" class="l">readln() 与 readlnOrNull() 的区别：输入流结束（无下一行）时，前者抛异常，后者返回 null。</text>
+</svg>

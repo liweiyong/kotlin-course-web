@@ -1,0 +1,327 @@
+[
+  {
+    "ch": 1,
+    "sec": 3,
+    "text": "e: file:///…/Main.kt:1:26 Syntax error: Expecting ')'."
+  },
+  {
+    "ch": 1,
+    "sec": 3,
+    "text": "No matching toolchains found for types: JAVA. Requested: [17]"
+  },
+  {
+    "ch": 1,
+    "sec": 3,
+    "text": "e: Syntax error: Expecting element in class body. (Kotlin 2.5.0 对 Java 方法签名给出的语法诊断)"
+  },
+  {
+    "ch": 1,
+    "sec": 3,
+    "text": "e: Unresolved reference: count件. (Kotlin 2.5.0 对未界定插值的诊断)"
+  },
+  {
+    "ch": 1,
+    "sec": 3,
+    "text": "AI 只能给出泛泛而谈的排查建议，无法定位到具体语句。"
+  },
+  {
+    "ch": 1,
+    "sec": 4,
+    "text": "真实报错（Android Studio 同步失败）：\nPlugin [id: 'org.jetbrains.kotlin.android', version: '2.5.0'] was not found\n\n定位：settings.gradle.kts 里 pluginManagement.repositories 缺少 gradlePluginPortal()。\n修复：在 repositories { } 中加入 gradlePluginPortal()，再点 Sync。"
+  },
+  {
+    "ch": 2,
+    "sec": 3,
+    "text": "e: file:///…/Main.kt:3:5 'val' cannot be reassigned."
+  },
+  {
+    "ch": 2,
+    "sec": 3,
+    "text": "e: file:///…/Main.kt:3:25 Initializer type mismatch: expected 'Double', actual 'Int'."
+  },
+  {
+    "ch": 2,
+    "sec": 3,
+    "text": "e: file:///…/Main.kt:3:32 Condition type mismatch: inferred type is 'Int' but 'Boolean' was expected."
+  },
+  {
+    "ch": 2,
+    "sec": 3,
+    "text": "e: file:///…/Main.kt:2:19 Unresolved reference 'total'."
+  },
+  {
+    "ch": 2,
+    "sec": 3,
+    "text": "e: file:///…/Main.kt:3:23 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'."
+  },
+  {
+    "ch": 2,
+    "sec": 3,
+    "text": "e: file:///…/Main.kt:2:17 Unresolved reference 'BigDecimal'."
+  },
+  {
+    "ch": 2,
+    "sec": 4,
+    "text": "改错演练：把 val FOUND_YEAR = 2024 改成 FOUND_YEAR = 2025，编译器报错原文：\ne: file:///…/FundLedger.kt:9:5 'val' cannot be reassigned."
+  },
+  {
+    "ch": 2,
+    "sec": 4,
+    "text": "改错演练：模板写成 println(\"合计是 $total 元\") 却没定义 total，报错原文：\ne: file:///…/FundLedger.kt:8:19 Unresolved reference 'total'."
+  },
+  {
+    "ch": 3,
+    "sec": 3,
+    "text": "e: Kotlin: 类型推断结果为 Unit，result 并非期望的字符串（表达式体最后一行是 println 调用，返回 Unit）。"
+  },
+  {
+    "ch": 3,
+    "sec": 3,
+    "text": "e: file:///…/Main.kt:1:43 'break' and 'continue' are only allowed inside loops."
+  },
+  {
+    "ch": 3,
+    "sec": 3,
+    "text": "程序能编译运行，但输出 45 而不是 55——这是逻辑错误，编译器不会报错。"
+  },
+  {
+    "ch": 3,
+    "sec": 3,
+    "text": "本例不会死循环（i++ 在 continue 之前）；若把 i++ 移到 continue 之后，就会形成死循环，程序无输出且无法结束。"
+  },
+  {
+    "ch": 3,
+    "sec": 3,
+    "text": "e: Assignments are not expressions, and only expressions are allowed in this context."
+  },
+  {
+    "ch": 3,
+    "sec": 4,
+    "text": "真实报错（忘记处理空输入）：\nException in thread \"main\" java.lang.NumberFormatException: empty String\n\n定位：直接对空串调用 toBigDecimal()。\n修复：先 trim()，再用 toBigDecimalOrNull() 判空；空值走 continue 而不是崩溃。"
+  },
+  {
+    "ch": 4,
+    "sec": 3,
+    "text": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 3 out of bounds for length 3"
+  },
+  {
+    "ch": 4,
+    "sec": 3,
+    "text": "e: file:///…/Main.kt:1:55 Unresolved reference 'add' on receiver of type 'List<Int>'."
+  },
+  {
+    "ch": 4,
+    "sec": 3,
+    "text": "Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke method on null (!! 断言了不存在的键)。"
+  },
+  {
+    "ch": 4,
+    "sec": 3,
+    "text": "warning: 'toUpperCase(): String' is deprecated. Replaced by uppercase() with more predictable behavior."
+  },
+  {
+    "ch": 4,
+    "sec": 3,
+    "text": "程序输出 true（逻辑错误）。containsMatchIn 只要求包含片段，缺少 $ 时，合法前缀加任意后缀都会被放行。"
+  },
+  {
+    "ch": 4,
+    "sec": 4,
+    "text": "真实报错（列表元素类型不一致）：\nerror: type mismatch: inferred type is Int but String was expected\n\n定位：列表中混入了一个没有引号的编号。\n修复：编号与名称写在同一对引号里，元素是完整的 String。"
+  },
+  {
+    "ch": 4,
+    "sec": 4,
+    "text": "真实错误（用 containsMatchIn 造成误判）：\n输入 \"abc13812345678xyz\" → true（本应是 false）\n\n定位：containsMatchIn() 只找子串，不要求整串匹配。\n修复：改用 matches()，它要求整个字符串都符合规则。"
+  },
+  {
+    "ch": 5,
+    "sec": 3,
+    "text": "e: file:///…/Main.kt:2:27 Argument type mismatch: actual type is 'String', but 'Int' was expected."
+  },
+  {
+    "ch": 5,
+    "sec": 3,
+    "text": "e: Kotlin: Positioned function call found in the middle of named arguments.（Kotlin 2.5.0 对混用顺序的诊断）"
+  },
+  {
+    "ch": 5,
+    "sec": 3,
+    "text": "设计陷阱：return 从包含 Lambda 的函数 check 返回，而不是只跳出 forEach（非局部返回）。"
+  },
+  {
+    "ch": 5,
+    "sec": 3,
+    "text": "Exception in thread \"main\" java.util.NoSuchElementException: Empty collection can't be reduced."
+  },
+  {
+    "ch": 5,
+    "sec": 3,
+    "text": "e: Initializer type mismatch: expected 'String', actual 'StringBuilder'."
+  },
+  {
+    "ch": 5,
+    "sec": 4,
+    "text": "真实报错（参数类型写错）：\nerror: type mismatch: inferred type is String but (String) -> Boolean was expected\n\n定位：调用时传了一个字符串，而函数要的是\"判断规则\"。\n修复：用花括号传 Lambda：{ it.contains(\"大赛\") }。"
+  },
+  {
+    "ch": 6,
+    "sec": 3,
+    "text": "e: Unresolved reference: age. (Kotlin 2.5.0：构造参数未声明为属性时不是成员)"
+  },
+  {
+    "ch": 6,
+    "sec": 3,
+    "text": "程序输出空字符串（逻辑错误）。没有 init 校验时，编译器不会阻止空姓名。"
+  },
+  {
+    "ch": 6,
+    "sec": 3,
+    "text": "程序输出 -999.0（逻辑错误）。编译器不会阻止对 public var 的赋值。"
+  },
+  {
+    "ch": 6,
+    "sec": 3,
+    "text": "e: Unresolved reference. (object 声明只有唯一实例，不提供公开构造器)"
+  },
+  {
+    "ch": 6,
+    "sec": 3,
+    "text": "Exception in thread \"main\" java.util.ConcurrentModificationException（遍历过程中集合被修改）。"
+  },
+  {
+    "ch": 6,
+    "sec": 4,
+    "text": "真实报错（漏写 val）：\nerror: unresolved reference: name\n\n定位：主构造函数里只写了 name: String，没写 val，它不是属性。\n修复：改成 val name: String，对象才能用 m.name 访问。"
+  },
+  {
+    "ch": 6,
+    "sec": 4,
+    "text": "真实报错：\nException in thread \"main\" java.lang.IllegalArgumentException: 手机号必须是 11 位有效号码\n\n定位：init 里的 require 检查失败，正是设计预期。\n修复：传入合法手机号；第 9 章会用异常处理把崩溃变成中文提示。"
+  },
+  {
+    "ch": 7,
+    "sec": 3,
+    "text": "e: file:///…/Main.kt:2:15 'hello' in 'P' is final and cannot be overridden."
+  },
+  {
+    "ch": 7,
+    "sec": 3,
+    "text": "e: Cannot create an instance of an abstract class. (Kotlin 2.5.0 对抽象类实例化的诊断)"
+  },
+  {
+    "ch": 7,
+    "sec": 3,
+    "text": "e: Property in interface cannot have a backing field. (Kotlin 2.5.0 对接口属性初始化的诊断)"
+  },
+  {
+    "ch": 7,
+    "sec": 3,
+    "text": "Exception in thread \"main\" java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer."
+  },
+  {
+    "ch": 7,
+    "sec": 3,
+    "text": "e: Type mismatch: inferred type is 对象列表 but A 类型列表 was expected. (Kotlin 2.5.0 对泛型容器类型不匹配的诊断)"
+  },
+  {
+    "ch": 7,
+    "sec": 4,
+    "text": "真实报错（漏写 open）：\nerror: cannot inherit from final MemberBase\n\n定位：基类没有写 open。\n修复：类声明改为 open class MemberBase；要重写的方法也加 open。"
+  },
+  {
+    "ch": 8,
+    "sec": 3,
+    "text": "e: Data class must have at least one primary constructor parameter. (Kotlin 2.5.0 对空参数数据类的诊断)"
+  },
+  {
+    "ch": 8,
+    "sec": 3,
+    "text": "程序输出 User(name=小明)（逻辑错误）。copy 返回新对象，原对象不变。"
+  },
+  {
+    "ch": 8,
+    "sec": 3,
+    "text": "e: Const 'val' can only be used on top-level or object properties with String or primitive type initializer. (Kotlin 2.5.0 诊断)"
+  },
+  {
+    "ch": 8,
+    "sec": 3,
+    "text": "e: Unresolved reference: secret. (Kotlin 2.5.0：扩展函数不是类成员，不能访问 private 成员)"
+  },
+  {
+    "ch": 8,
+    "sec": 3,
+    "text": "e: Extension property cannot be initialized because it has no backing field. (Kotlin 2.5.0 诊断)"
+  },
+  {
+    "ch": 8,
+    "sec": 4,
+    "text": "真实报错（主构造函数无属性）：\nerror: data class primary constructor must have only property (val / var) parameters\n\n修复：至少给一个参数加 val；没有属性的类不能声明为 data class。"
+  },
+  {
+    "ch": 8,
+    "sec": 4,
+    "text": "真实报错（忘写 this）：\nerror: unresolved reference: setScale\n\n定位：扩展函数体内没有写接收者 this。\n修复：写 this.setScale(2, RoundingMode.HALF_UP)，或直接 setScale(...)。"
+  },
+  {
+    "ch": 9,
+    "sec": 3,
+    "text": "e: file:///…/Main.kt:1:30 Null cannot be a value of a non-null type 'String'."
+  },
+  {
+    "ch": 9,
+    "sec": 3,
+    "text": "Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"String.length()\" because \"input\" is null."
+  },
+  {
+    "ch": 9,
+    "sec": 3,
+    "text": "程序输出“继续”，看不到任何错误提示。异常被吞掉后，错误数据会继续流向后续逻辑。"
+  },
+  {
+    "ch": 9,
+    "sec": 3,
+    "text": "Exception in thread \"main\" java.lang.NullPointerException（getOrNull 在失败时返回 null，!! 再次引发崩溃）。"
+  },
+  {
+    "ch": 9,
+    "sec": 3,
+    "text": "缺少异常类型、消息与调用链，AI 只能给出泛泛建议。"
+  },
+  {
+    "ch": 9,
+    "sec": 4,
+    "text": "真实报错（用 !! 强解引用）：\nException in thread \"main\" java.lang.NullPointerException\n\n定位：对为 null 的 phone 调用了 phone!!.trim()。\n修复：改用 phone?.trim() ?: \"未登记\"，null 时走默认值。"
+  },
+  {
+    "ch": 10,
+    "sec": 3,
+    "text": "e: Cannot use 'T' as reified type parameter. Use a class instead. (Kotlin 2.5.0 对泛型实例化的诊断)"
+  },
+  {
+    "ch": 10,
+    "sec": 3,
+    "text": "e: file:///…/Main.kt:1:28 Type parameter 'T' is declared as 'in' but occurs in 'out' position in type 'T (of class Box<in T>)'."
+  },
+  {
+    "ch": 10,
+    "sec": 3,
+    "text": "e: Type mismatch: inferred type is Int but Iterable was expected. (Kotlin 2.5.0 对 flatMap 返回类型的诊断)"
+  },
+  {
+    "ch": 10,
+    "sec": 3,
+    "text": "程序输出“结束”，但 map 的结果从未被计算，也看不到任何输出。"
+  },
+  {
+    "ch": 10,
+    "sec": 3,
+    "text": "e: Suspend function 'delay' should be called only from a coroutine or another suspend function."
+  },
+  {
+    "ch": 10,
+    "sec": 4,
+    "text": "真实报错（漏写 out）：\nerror: type mismatch: inferred type is ApiResult<Nothing> but ApiResult<T> was expected\n\n定位：Error 分支返回 ApiResult<Nothing>，没有 out 型变时不能当作 ApiResult<T>。\n修复：类声明写 sealed class ApiResult<out T>。"
+  }
+]

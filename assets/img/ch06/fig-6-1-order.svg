@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="300" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">创建对象时主构造、属性初始化与 init 的顺序</text><rect x="25" y="70" width="180" height="58" class="box"/>
+<text x="115.0" y="92" class="k" text-anchor="middle">1 主构造参数传入</text>
+<text x="115.0" y="117" class="l" text-anchor="middle">Student("小明", 20)</text>
+<rect x="245" y="70" width="170" height="58" class="boxg"/>
+<text x="330.0" y="92" class="s" text-anchor="middle">2 属性初始化</text>
+<text x="330.0" y="117" class="l" text-anchor="middle">var age: Int = age</text>
+<rect x="455" y="70" width="170" height="58" class="box"/>
+<text x="540.0" y="92" class="k" text-anchor="middle">3 init 块执行</text>
+<text x="540.0" y="117" class="l" text-anchor="middle">require(name.isNotBlank())</text>
+<rect x="665" y="70" width="170" height="58" class="box"/>
+<text x="750.0" y="92" class="k" text-anchor="middle">4 对象可用</text>
+<text x="750.0" y="117" class="l" text-anchor="middle">调用 introduce()</text>
+<path d="M205,99 L243,99" class="arr"/>
+<path d="M415,99 L453,99" class="arr"/>
+<path d="M625,99 L663,99" class="arr"/>
+<text x="25" y="190" class="k">顺序固定：先参数，再属性初始化，再 init 块，最后才能调用对象方法。</text>
+<text x="25" y="225" class="l">若 init 中访问尚未初始化的属性，会编译报错或得到默认值。</text>
+<text x="25" y="286" class="l">元素为 4 个执行步骤框；箭头表示对象创建的时间顺序。</text>
+</svg>

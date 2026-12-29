@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="310" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="32" class="t">第 2 章知识地图：从变量声明到金额精度</text>
+<rect x="25" y="60" width="150" height="52" class="box"/><text x="100" y="82" class="k" text-anchor="middle">2.1 变量声明</text><text x="100" y="102" class="l" text-anchor="middle">val / var / 类型推断</text>
+<rect x="205" y="60" width="160" height="52" class="box"/><text x="285" y="82" class="k" text-anchor="middle">2.2 数据类型与转换</text><text x="285" y="102" class="l" text-anchor="middle">显式转换 / 无隐式</text>
+<rect x="395" y="60" width="150" height="52" class="box"/><text x="470" y="82" class="k" text-anchor="middle">2.3 运算符</text><text x="470" y="102" class="l" text-anchor="middle">算术 / 比较 / 逻辑</text>
+<rect x="575" y="60" width="160" height="52" class="box"/><text x="655" y="82" class="k" text-anchor="middle">2.4 字符串模板</text><text x="655" y="102" class="l" text-anchor="middle">$变量 / ${表达式}</text>
+<path d="M175,86 L203,86" class="arr"/><path d="M365,86 L393,86" class="arr"/><path d="M545,86 L573,86" class="arr"/>
+<rect x="205" y="170" width="160" height="52" class="box"/><text x="285" y="192" class="k" text-anchor="middle">2.5 控制台输入</text><text x="285" y="212" class="l" text-anchor="middle">readln() / 输入校验</text>
+<rect x="395" y="170" width="160" height="52" class="box"/><text x="475" y="192" class="k" text-anchor="middle">2.6 金额精度</text><text x="475" y="212" class="l" text-anchor="middle">BigDecimal / 舍入</text>
+<path d="M655,112 C655,150 330,140 300,168" class="arrg"/>
+<path d="M365,196 L393,196" class="arr"/>
+<text x="30" y="262" class="s">实线箭头：必备前置知识　　虚线箭头：应用关系（模板结果用于小票输出）</text>
+<text x="30" y="286" class="l">实训落点：BMI 计算器（2.1–2.3）→ 收银控制台（2.4–2.6）</text>
+</svg>

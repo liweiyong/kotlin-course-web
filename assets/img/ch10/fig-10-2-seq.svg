@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="300" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">List 及时求值与 Sequence 惰性求值</text><rect x="30" y="55" width="180" height="54" class="box"/>
+<text x="120.0" y="87" class="k" text-anchor="middle">源数据 1..10000</text>
+<rect x="255" y="55" width="180" height="54" class="boxg"/>
+<text x="345.0" y="77" class="s" text-anchor="middle">List.map/filter</text>
+<text x="345.0" y="98" class="l" text-anchor="middle">每步生成新 List</text>
+<rect x="480" y="55" width="180" height="54" class="boxg"/>
+<text x="570.0" y="77" class="s" text-anchor="middle">中间集合</text>
+<text x="570.0" y="98" class="l" text-anchor="middle">多次分配内存</text>
+<rect x="700" y="55" width="140" height="54" class="box"/>
+<text x="770.0" y="87" class="k" text-anchor="middle">fold</text>
+<rect x="30" y="175" width="180" height="54" class="box"/>
+<text x="120.0" y="207" class="k" text-anchor="middle">源数据 1..10000</text>
+<rect x="255" y="175" width="180" height="54" class="box"/>
+<text x="345.0" y="197" class="k" text-anchor="middle">asSequence()</text>
+<text x="345.0" y="218" class="l" text-anchor="middle">不执行</text>
+<rect x="480" y="175" width="180" height="54" class="boxg"/>
+<text x="570.0" y="197" class="s" text-anchor="middle">map/filter/fold</text>
+<text x="570.0" y="218" class="l" text-anchor="middle">流水线逐个元素处理</text>
+<rect x="700" y="175" width="140" height="54" class="boxg"/>
+<text x="770.0" y="207" class="s" text-anchor="middle">结果</text>
+<path d="M210,82 L253,82" class="arr"/>
+<path d="M435,82 L478,82" class="arr"/>
+<path d="M660,82 L698,82" class="arr"/>
+<path d="M210,202 L253,202" class="arr"/>
+<path d="M435,202 L478,202" class="arr"/>
+<path d="M660,202 L698,202" class="arr"/>
+<text x="30" y="270" class="l">惰性不总是更快：小数据集或需要多次遍历时，List 反而更直接。</text>
+<text x="25" y="286" class="l">元素为上下两条流水线各 4 个方框；箭头表示数据处理顺序。</text>
+</svg>

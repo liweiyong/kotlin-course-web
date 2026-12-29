@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="310" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">out 协变与 in 逆变的定向规则</text><rect x="30" y="55" width="370" height="60" class="box"/>
+<text x="215.0" y="77" class="k" text-anchor="middle">out T（生产者 / 协变）</text>
+<text x="215.0" y="104" class="l" text-anchor="middle">只能作为返回值：fun get(): T</text>
+<rect x="450" y="55" width="380" height="60" class="boxg"/>
+<text x="640.0" y="77" class="s" text-anchor="middle">in T（消费者 / 逆变）</text>
+<text x="640.0" y="104" class="l" text-anchor="middle">只能作为参数：fun accept(x: T)</text>
+<rect x="30" y="165" width="800" height="54" class="box"/>
+<text x="430.0" y="197" class="k" text-anchor="middle">记忆：生产者用 out 向外给，消费者用 in 向内收（PECS）</text>
+<rect x="30" y="235" width="800" height="54" class="boxg"/>
+<text x="430.0" y="267" class="s" text-anchor="middle">不变（默认）：既能读又能写，最严格，不能替代表达</text>
+<text x="30" y="295" class="w">常见错误：把 in T 用在返回值位置，编译器会报“declared as in but occurs in out position”。</text>
+<text x="25" y="296" class="l">元素为 2 个型变规则框与 2 条说明；无连线。</text>
+</svg>

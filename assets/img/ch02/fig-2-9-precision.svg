@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 350" width="860" height="350" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="350" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="28" class="t">两条金额计算路径：二进制浮点 vs 十进制定点</text>
+<text x="30" y="65" class="k">路径 A：Double（不推荐用于金额）</text>
+<rect x="30" y="80" width="160" height="46" class="boxg"/><text x="110" y="108" class="s" text-anchor="middle">0.1 + 0.2</text>
+<rect x="240" y="80" width="220" height="46" class="boxg"/><text x="350" y="108" class="s" text-anchor="middle">二进制浮点相加</text>
+<rect x="510" y="80" width="300" height="46" class="boxr"/><text x="660" y="108" class="w" text-anchor="middle">0.30000000000000004</text>
+<path d="M190,103 L238,103" class="arrg"/><path d="M460,103 L508,103" class="arrg"/>
+<text x="30" y="170" class="k">路径 B：BigDecimal（推荐）</text>
+<rect x="30" y="185" width="160" height="46" class="box"/><text x="110" y="213" class="s" text-anchor="middle">"0.1" + "0.2"</text>
+<rect x="240" y="185" width="220" height="46" class="box"/><text x="350" y="213" class="s" text-anchor="middle">add() 十进制定点</text>
+<rect x="510" y="185" width="300" height="46" class="box"/><text x="660" y="213" class="k" text-anchor="middle">0.3</text>
+<path d="M190,208 L238,208" class="arr"/><path d="M460,208 L508,208" class="arr"/>
+<rect x="240" y="258" width="490" height="46" class="box"/><text x="255" y="285" class="l">收尾必须 setScale(2, RoundingMode.HALF_UP) 控制小数位与舍入</text>
+<text x="30" y="330" class="l">关键：构造用字符串 BigDecimal("0.1")，不要用 BigDecimal(0.1)——后者先把误差带进来。</text>
+</svg>

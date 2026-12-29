@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="300" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">伴生对象与类级别成员</text><rect x="30" y="60" width="230" height="60" class="box"/>
+<text x="145.0" y="82" class="k" text-anchor="middle">class Order(val id: String)</text>
+<text x="145.0" y="109" class="l" text-anchor="middle">普通类</text>
+<rect x="320" y="60" width="220" height="60" class="boxg"/>
+<text x="430.0" y="82" class="s" text-anchor="middle">companion object</text>
+<text x="430.0" y="109" class="l" text-anchor="middle">类内部的单例</text>
+<rect x="600" y="45" width="230" height="44" class="box"/>
+<text x="715.0" y="72" class="k" text-anchor="middle">fun of(id: String) 工厂方法</text>
+<rect x="600" y="100" width="230" height="44" class="box"/>
+<text x="715.0" y="127" class="k" text-anchor="middle">const val PREFIX = "ORD"</text>
+<path d="M260,90 L318,90" class="arr"/>
+<path d="M540,80 C570,80 570,67 598,67" class="arr"/>
+<path d="M540,100 C570,100 570,122 598,122" class="arr"/>
+<text x="30" y="200" class="k">调用方式：Order.of("0007")、Order.PREFIX——写法像 Java 静态成员，实质是伴生对象的方法。</text>
+<text x="30" y="235" class="l">const val 只能是顶层或 object/companion 成员，且类型为基本类型或 String。</text>
+<text x="25" y="286" class="l">元素为类、伴生对象与两个成员框；箭头表示归属关系。</text>
+</svg>

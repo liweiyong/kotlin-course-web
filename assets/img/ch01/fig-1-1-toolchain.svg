@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="300" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">Kotlin / JVM / Gradle / Android Studio 的分工</text><rect x="30" y="65" width="170" height="60" class="box"/>
+<text x="115.0" y="87" class="k" text-anchor="middle">源码 .kt</text>
+<text x="115.0" y="114" class="l" text-anchor="middle">人写的代码</text>
+<rect x="245" y="65" width="170" height="60" class="box"/>
+<text x="330.0" y="87" class="k" text-anchor="middle">Kotlin 编译器</text>
+<text x="330.0" y="114" class="l" text-anchor="middle">编译为字节码</text>
+<rect x="460" y="65" width="170" height="60" class="box"/>
+<text x="545.0" y="87" class="k" text-anchor="middle">JVM</text>
+<text x="545.0" y="114" class="l" text-anchor="middle">执行字节码</text>
+<rect x="675" y="65" width="155" height="60" class="boxg"/>
+<text x="752.5" y="87" class="s" text-anchor="middle">输出</text>
+<text x="752.5" y="114" class="l" text-anchor="middle">控制台结果</text>
+<rect x="245" y="175" width="385" height="60" class="boxg"/>
+<text x="437.5" y="197" class="s" text-anchor="middle">Gradle 9.6.0：组织依赖、编译任务、运行任务</text>
+<text x="437.5" y="224" class="l" text-anchor="middle">AI 不参与构建，只参与读写代码</text>
+<path d="M200,95 L243,95" class="arr"/>
+<path d="M415,95 L458,95" class="arr"/>
+<path d="M630,95 L673,95" class="arr"/>
+<path d="M430,125 L430,173" class="arrg"/>
+<text x="30" y="265" class="l">Android Studio 是集成上述环节的 IDE；本章只建 Kotlin/JVM 工程，不调用 Android API。</text>
+<text x="25" y="286" class="l">元素为 4 个主链路方框 + 1 个支撑方框；箭头表示转化与支撑方向。</text>
+</svg>

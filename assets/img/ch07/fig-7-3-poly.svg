@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="300" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">多态：父类引用指向子类对象</text><rect x="30" y="60" width="200" height="58" class="box"/>
+<text x="130.0" y="82" class="k" text-anchor="middle">人员对象列表</text>
+<text x="130.0" y="107" class="l" text-anchor="middle">统一容器</text>
+<rect x="280" y="50" width="200" height="50" class="boxg"/>
+<text x="380.0" y="72" class="s" text-anchor="middle">Student 对象</text>
+<text x="380.0" y="89" class="l" text-anchor="middle">重写 role()</text>
+<rect x="280" y="120" width="200" height="50" class="boxg"/>
+<text x="380.0" y="142" class="s" text-anchor="middle">Teacher 对象</text>
+<text x="380.0" y="159" class="l" text-anchor="middle">重写 role()</text>
+<rect x="540" y="60" width="290" height="110" class="box"/>
+<text x="685.0" y="82" class="k" text-anchor="middle">for (p in people) println(p.role())</text>
+<text x="685.0" y="159" class="l" text-anchor="middle">运行期自动调用各自实现 → 动态绑定</text>
+<path d="M230,88 L278,75" class="arr"/>
+<path d="M230,88 L278,145" class="arr"/>
+<path d="M480,75 C510,75 510,110 538,110" class="arr"/>
+<path d="M480,145 C510,145 510,125 538,125" class="arr"/>
+<text x="30" y="265" class="k">多态三条件：继承关系、方法重写、父类引用指向子类对象。</text>
+<text x="25" y="286" class="l">元素为统一容器框、两个子类对象框与一个调用框；箭头表示引用与动态绑定。</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="320" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">作用域函数对比：this / it 与返回值</text><rect x="25" y="55" width="190" height="58" class="box"/>
+<text x="120.0" y="77" class="k" text-anchor="middle">let</text>
+<text x="120.0" y="102" class="l" text-anchor="middle">it → 返回 Lambda 结果</text>
+<rect x="245" y="55" width="190" height="58" class="box"/>
+<text x="340.0" y="77" class="k" text-anchor="middle">run</text>
+<text x="340.0" y="102" class="l" text-anchor="middle">this → 返回 Lambda 结果</text>
+<rect x="465" y="55" width="190" height="58" class="box"/>
+<text x="560.0" y="77" class="k" text-anchor="middle">apply</text>
+<text x="560.0" y="102" class="l" text-anchor="middle">this → 返回接收者</text>
+<rect x="685" y="55" width="150" height="58" class="box"/>
+<text x="760.0" y="77" class="k" text-anchor="middle">also</text>
+<text x="760.0" y="102" class="l" text-anchor="middle">it → 返回接收者</text>
+<rect x="25" y="170" width="400" height="58" class="boxg"/>
+<text x="225.0" y="192" class="s" text-anchor="middle">需要配置对象并返回它：apply / also</text>
+<text x="225.0" y="217" class="l" text-anchor="middle">适合构建器场景</text>
+<rect x="465" y="170" width="370" height="58" class="boxg"/>
+<text x="650.0" y="192" class="s" text-anchor="middle">需要计算结果：let / run</text>
+<text x="650.0" y="217" class="l" text-anchor="middle">适合转换与判空</text>
+<text x="25" y="280" class="k">口诀：配置用 apply，结果用 let；想用 it 选 let/also，想用 this 选 run/apply。</text>
+<text x="25" y="306" class="l">元素为 4 个作用域函数框与 2 个选型提示框；无连线。</text>
+</svg>

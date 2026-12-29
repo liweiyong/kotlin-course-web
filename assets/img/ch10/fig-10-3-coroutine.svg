@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="310" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">阻塞与挂起的执行差异</text><rect x="30" y="55" width="370" height="58" class="boxr"/>
+<text x="215.0" y="77" class="s" text-anchor="middle">Thread.sleep(1000) 阻塞</text>
+<text x="215.0" y="102" class="l" text-anchor="middle">线程被占用，什么也做不了</text>
+<rect x="450" y="55" width="380" height="58" class="box"/>
+<text x="640.0" y="77" class="k" text-anchor="middle">delay(1000) 挂起</text>
+<text x="640.0" y="102" class="l" text-anchor="middle">线程释放，可去执行别的任务</text>
+<rect x="30" y="170" width="370" height="58" class="boxg"/>
+<text x="215.0" y="192" class="s" text-anchor="middle">runBlocking { ... }</text>
+<text x="215.0" y="217" class="l" text-anchor="middle">桥接普通代码与协程世界</text>
+<rect x="450" y="170" width="380" height="58" class="box"/>
+<text x="640.0" y="192" class="k" text-anchor="middle">suspend fun load()</text>
+<text x="640.0" y="217" class="l" text-anchor="middle">挂起函数只能在协程或另一挂起函数中调用</text>
+<text x="30" y="270" class="l">协程是轻量线程，挂起不等于阻塞；教材只要求建立正确初识，不展开作用域与调度器。</text>
+<text x="25" y="296" class="l">元素为 2 个对照框与 2 个入口框；无连线。</text>
+</svg>

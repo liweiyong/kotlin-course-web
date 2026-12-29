@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>附录速查 · Kotlin 编程基础</title><link rel="stylesheet" href="css/docs.css"><style>.appendix-hero{padding:30px 0 10px}.appendix-hero h1{font-size:38px;margin:10px 0}.appendix-sec{margin:34px 0}.appendix-sec h2{font-size:23px;margin-bottom:16px}.appendix-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.appendix-ch{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}.appendix-ch h3{font-size:16px;margin:0 0 10px}.appendix-ch ul{margin:0;padding-left:20px;font-size:13.5px;color:var(--text-2)}.kv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kv-grid div{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px}.kv-grid b{display:block;font-size:14px}.kv-grid span{font-size:12.5px;color:var(--text-2)}details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;margin:10px 0}summary{cursor:pointer;font-weight:650}@media(max-width:720px){.appendix-grid,.kv-grid{grid-template-columns:1fr}}</style></head><body><header class="doc-top">
+  <a class="doc-back" href="index.html"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>返回课程首页</a>
+  <div class="doc-top-title">附录速查 · Kotlin 编程基础</div>
+  <nav class="doc-quick" aria-label="配套资源导航">
+    <a href="guide.html">学习指南</a><a href="appendix.html">附录速查</a><a href="source.html">配套源码</a>
+  </nav>
+  <button class="doc-theme" id="themeToggleDoc" type="button" aria-label="切换深浅主题" title="切换主题">
+    <svg class="ic-sun"><use href="#dc-sun"/></svg><svg class="ic-moon"><use href="#dc-moon"/></svg>
+  </button>
+</header><main class="doc-body" data-doc="appendix"><div class="appendix-hero"><span class="eyebrow">QUICK REFERENCE</span><h1>附录速查</h1><p>知识点索引、高频报错与示例代码均直接摘自教材正文，便于复习时快速定位。</p></div>
+<section class="appendix-sec"><h2>版本与工具基线</h2><div class="kv-grid">
+<div><b>Kotlin</b><span>2.5.0</span></div><div><b>编译器</b><span>K2</span></div><div><b>JDK</b><span>17</span></div><div><b>AGP</b><span>9.5.3（仅环境基线）</span></div><div><b>Gradle</b><span>9.6.0</span></div><div><b>compileSdk / minSdk</b><span>36 / 24</span></div></div></section>
+<section class="appendix-sec"><h2>知识点索引</h2><div class="appendix-grid"><section class="appendix-ch"><h3>第 1 章 · 第 1 章 走进 Kotlin 与 Android Studio 智能开发环境</h3><ul><li>1.1 Kotlin 语言定位与版本生态</li><li>1.2 Kotlin / JVM / Gradle / Android Studio 的关系</li><li>1.3 工程结构与 fun main() 入口</li><li>1.4 输出与字符串模板初识</li><li>1.5 版本管理与 AI 工具定位</li></ul></section><section class="appendix-ch"><h3>第 2 章 · 第 2 章 Kotlin 基础语法与数据运算</h3><ul><li>2.1 变量声明：val、var 与类型推断</li><li>2.2 基本数据类型与显式转换</li><li>2.3 运算符与表达式</li><li>2.4 字符串与字符串模板</li><li>2.5 控制台输入 readln() 与输入校验初识</li><li>2.6 BigDecimal 与金额精度控制</li></ul></section><section class="appendix-ch"><h3>第 3 章 · 第 3 章 程序流程控制</h3><ul><li>3.1 if 表达式与分支边界</li><li>3.2 when：多分支匹配与不贯穿</li><li>3.3 for 循环、区间与步长</li><li>3.4 while、do-while 与跳转控制</li><li>3.5 随机数与调试器验证</li></ul></section><section class="appendix-ch"><h3>第 4 章 · 第 4 章 数组、集合与字符串处理</h3><ul><li>4.1 Array 数组与遍历</li><li>4.2 List 与 MutableList：只读与可变</li><li>4.3 Set 去重与 Map 键值映射</li><li>4.4 字符串常用 API 与链式处理</li><li>4.5 Regex 正则与格式校验</li></ul></section><section class="appendix-ch"><h3>第 5 章 · 第 5 章 函数与 Lambda 表达式</h3><ul><li>5.1 函数定义、参数与返回值</li><li>5.2 默认参数、命名参数与 vararg</li><li>5.3 Lambda、函数类型与高阶函数</li><li>5.4 集合高阶函数 map / filter / fold</li><li>5.5 作用域函数 let / run / apply / also / with</li></ul></section><section class="appendix-ch"><h3>第 6 章 · 第 6 章 类与对象</h3><ul><li>6.1 类、主构造函数与对象创建</li><li>6.2 init 初始化块与自定义 setter</li><li>6.3 可见性修饰符与封装</li><li>6.4 object 单例与工具对象</li><li>6.5 对象集合与业务建模</li></ul></section><section class="appendix-ch"><h3>第 7 章 · 第 7 章 继承、接口与多态</h3><ul><li>7.1 open、override 与重写规则</li><li>7.2 抽象类与模板式设计</li><li>7.3 接口、默认实现与选型</li><li>7.4 is、as、as? 与智能转换</li><li>7.5 多态与统一处理</li></ul></section><section class="appendix-ch"><h3>第 8 章 · 第 8 章 Kotlin 特色机制：数据类、伴生对象与扩展</h3><ul><li>8.1 数据类与自动生成的成员</li><li>8.2 copy 与解构声明</li><li>8.3 伴生对象、工厂方法与 const val</li><li>8.4 扩展函数与静态分发</li><li>8.5 扩展属性、const val 与常量组织</li></ul></section><section class="appendix-ch"><h3>第 9 章 · 第 9 章 空安全与异常处理</h3><ul><li>9.1 可空类型与编译期保护</li><li>9.2 安全调用 ?.、Elvis ?:、非空断言 !! 与 let</li><li>9.3 异常体系与 try / catch / finally</li><li>9.4 自定义业务异常与 runCatching</li><li>9.5 堆栈四步法与异常反模式</li></ul></section><section class="appendix-ch"><h3>第 10 章 · 第 10 章 泛型、集合进阶与协程入门</h3><ul><li>10.1 泛型函数与泛型类</li><li>10.2 out 协变、in 逆变与星号投影</li><li>10.3 集合变换与分组聚合</li><li>10.4 Sequence 惰性求值</li><li>10.5 协程入门：挂起不是阻塞</li></ul></section></div></section>
+<section class="appendix-sec"><h2>高频报错摘录</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>章节</th><th>教材原文</th></tr></thead><tbody><tr><td>第 1 章</td><td>e: file:///…/Main.kt:1:26 Syntax error: Expecting ')'.</td></tr><tr><td>第 1 章</td><td>No matching toolchains found for types: JAVA. Requested: [17]</td></tr><tr><td>第 1 章</td><td>e: Syntax error: Expecting element in class body. (Kotlin 2.5.0 对 Java 方法签名给出的语法诊断)</td></tr><tr><td>第 1 章</td><td>e: Unresolved reference: count件. (Kotlin 2.5.0 对未界定插值的诊断)</td></tr><tr><td>第 1 章</td><td>AI 只能给出泛泛而谈的排查建议，无法定位到具体语句。</td></tr><tr><td>第 1 章</td><td>真实报错（Android Studio 同步失败）： Plugin [id: 'org.jetbrains.kotlin.android', version: '2.5.0'] was not found 定位：settings.gradle.kts 里 pluginManagement.repositories 缺少 gradlePluginPortal()。 修复：在 repositories { } 中加入 gradlePluginPortal()，再点 Sync。</td></tr><tr><td>第 2 章</td><td>e: file:///…/Main.kt:3:5 'val' cannot be reassigned.</td></tr><tr><td>第 2 章</td><td>e: file:///…/Main.kt:3:25 Initializer type mismatch: expected 'Double', actual 'Int'.</td></tr><tr><td>第 2 章</td><td>e: file:///…/Main.kt:3:32 Condition type mismatch: inferred type is 'Int' but 'Boolean' was expected.</td></tr><tr><td>第 2 章</td><td>e: file:///…/Main.kt:2:19 Unresolved reference 'total'.</td></tr><tr><td>第 2 章</td><td>e: file:///…/Main.kt:3:23 Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.</td></tr><tr><td>第 2 章</td><td>e: file:///…/Main.kt:2:17 Unresolved reference 'BigDecimal'.</td></tr><tr><td>第 2 章</td><td>改错演练：把 val FOUND_YEAR = 2024 改成 FOUND_YEAR = 2025，编译器报错原文：e: file:///…/FundLedger.kt:9:5 'val' cannot be reassigned.</td></tr><tr><td>第 2 章</td><td>改错演练：模板写成 println("合计是 $total 元") 却没定义 total，报错原文：e: file:///…/FundLedger.kt:8:19 Unresolved reference 'total'.</td></tr><tr><td>第 3 章</td><td>e: Kotlin: 类型推断结果为 Unit，result 并非期望的字符串（表达式体最后一行是 println 调用，返回 Unit）。</td></tr><tr><td>第 3 章</td><td>e: file:///…/Main.kt:1:43 'break' and 'continue' are only allowed inside loops.</td></tr><tr><td>第 3 章</td><td>程序能编译运行，但输出 45 而不是 55——这是逻辑错误，编译器不会报错。</td></tr><tr><td>第 3 章</td><td>本例不会死循环（i++ 在 continue 之前）；若把 i++ 移到 continue 之后，就会形成死循环，程序无输出且无法结束。</td></tr><tr><td>第 3 章</td><td>e: Assignments are not expressions, and only expressions are allowed in this context.</td></tr><tr><td>第 3 章</td><td>真实报错（忘记处理空输入）： Exception in thread "main" java.lang.NumberFormatException: empty String 定位：直接对空串调用 toBigDecimal()。 修复：先 trim()，再用 toBigDecimalOrNull() 判空；空值走 continue 而不是崩溃。</td></tr><tr><td>第 4 章</td><td>Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 3 out of bounds for length 3</td></tr><tr><td>第 4 章</td><td>e: file:///…/Main.kt:1:55 Unresolved reference 'add' on receiver of type 'List&lt;Int&gt;'.</td></tr><tr><td>第 4 章</td><td>Exception in thread "main" java.lang.NullPointerException: Cannot invoke method on null (!! 断言了不存在的键)。</td></tr><tr><td>第 4 章</td><td>warning: 'toUpperCase(): String' is deprecated. Replaced by uppercase() with more predictable behavior.</td></tr><tr><td>第 4 章</td><td>程序输出 true（逻辑错误）。containsMatchIn 只要求包含片段，缺少 $ 时，合法前缀加任意后缀都会被放行。</td></tr><tr><td>第 4 章</td><td>真实报错（列表元素类型不一致）： error: type mismatch: inferred type is Int but String was expected 定位：列表中混入了一个没有引号的编号。 修复：编号与名称写在同一对引号里，元素是完整的 String。</td></tr><tr><td>第 4 章</td><td>真实错误（用 containsMatchIn 造成误判）： 输入 "abc13812345678xyz" → true（本应是 false） 定位：containsMatchIn() 只找子串，不要求整串匹配。 修复：改用 matches()，它要求整个字符串都符合规则。</td></tr><tr><td>第 5 章</td><td>e: file:///…/Main.kt:2:27 Argument type mismatch: actual type is 'String', but 'Int' was expected.</td></tr><tr><td>第 5 章</td><td>e: Kotlin: Positioned function call found in the middle of named arguments.（Kotlin 2.5.0 对混用顺序的诊断）</td></tr><tr><td>第 5 章</td><td>设计陷阱：return 从包含 Lambda 的函数 check 返回，而不是只跳出 forEach（非局部返回）。</td></tr><tr><td>第 5 章</td><td>Exception in thread "main" java.util.NoSuchElementException: Empty collection can't be reduced.</td></tr><tr><td>第 5 章</td><td>e: Initializer type mismatch: expected 'String', actual 'StringBuilder'.</td></tr><tr><td>第 5 章</td><td>真实报错（参数类型写错）： error: type mismatch: inferred type is String but (String) -&gt; Boolean was expected 定位：调用时传了一个字符串，而函数要的是"判断规则"。 修复：用花括号传 Lambda：{ it.contains("大赛") }。</td></tr><tr><td>第 6 章</td><td>e: Unresolved reference: age. (Kotlin 2.5.0：构造参数未声明为属性时不是成员)</td></tr><tr><td>第 6 章</td><td>程序输出空字符串（逻辑错误）。没有 init 校验时，编译器不会阻止空姓名。</td></tr><tr><td>第 6 章</td><td>程序输出 -999.0（逻辑错误）。编译器不会阻止对 public var 的赋值。</td></tr><tr><td>第 6 章</td><td>e: Unresolved reference. (object 声明只有唯一实例，不提供公开构造器)</td></tr><tr><td>第 6 章</td><td>Exception in thread "main" java.util.ConcurrentModificationException（遍历过程中集合被修改）。</td></tr><tr><td>第 6 章</td><td>真实报错（漏写 val）： error: unresolved reference: name 定位：主构造函数里只写了 name: String，没写 val，它不是属性。 修复：改成 val name: String，对象才能用 m.name 访问。</td></tr><tr><td>第 6 章</td><td>真实报错： Exception in thread "main" java.lang.IllegalArgumentException: 手机号必须是 11 位有效号码 定位：init 里的 require 检查失败，正是设计预期。 修复：传入合法手机号；第 9 章会用异常处理把崩溃变成中文提示。</td></tr></tbody></table></div></section>
+<section class="appendix-sec"><h2>代表代码</h2><details><summary>第 1 章 · 例 1-1 Main.kt</summary><pre><code><code><span class="cmt">// 用途：验证 Kotlin 环境可用并输出一行问候</span>
+<span class="kw">fun</span> <span class="fn">main</span>() {
+    <span class="fn">println</span>(<span class="str">"你好，Kotlin 2.5.0！"</span>)
+}</code></code></pre></details><details><summary>第 2 章 · 例 2-1 Main.kt</summary><pre><code><code><span class="cmt">// 用途：并置展示 val 与 var 在同一会费场景下的选择</span>
+<span class="kw">fun</span> <span class="fn">main</span>() {
+    <span class="kw">val</span> shopName = <span class="str">"青蓝社团"</span>      <span class="cmt">// 社团名本单内不变，用 val</span>
+    <span class="kw">var</span> cartCount = <span class="num">2</span>              <span class="cmt">// 人数会随招新变化，用 var</span>
+    <span class="fn">println</span>(<span class="str">"社团名：<span class="tpl">$shopName</span>，人数：<span class="tpl">$cartCount</span>"</span>)
+}</code></code></pre></details><details><summary>第 3 章 · 例 3-1 Main.kt</summary><pre><code><code><span class="cmt">// 用途：演示 if 作为表达式返回值</span>
+<span class="kw">fun</span> <span class="fn">main</span>() {
+    <span class="kw">val</span> score = <span class="num">72</span>
+    <span class="kw">val</span> result = <span class="kw">if</span> (score &gt;= <span class="num">60</span>) <span class="str">"及格"</span> <span class="kw">else</span> <span class="str">"不及格"</span>
+    <span class="fn">println</span>(<span class="str">"<span class="tpl">$score</span> 分：<span class="tpl">$result</span>"</span>)
+}</code></code></pre></details><details><summary>第 4 章 · 例 4-1 Main.kt</summary><pre><code><code><span class="cmt">// 用途：演示数组创建、下标访问与两种遍历</span>
+<span class="kw">fun</span> <span class="fn">main</span>() {
+    <span class="kw">val</span> scores = <span class="fn">arrayOf</span>(<span class="num">88</span>, <span class="num">92</span>, <span class="num">60</span>)
+    <span class="fn">println</span>(<span class="str">"人数：<span class="tpl">${scores.size}</span>，首项：<span class="tpl">${scores[0]}</span>"</span>)
+    <span class="kw">for</span> (s <span class="kw">in</span> scores) <span class="fn">print</span>(<span class="str">"<span class="tpl">$s</span> "</span>)
+    <span class="fn">println</span>()
+    <span class="kw">for</span> (i <span class="kw">in</span> scores.indices) <span class="fn">print</span>(<span class="str">"第<span class="tpl">${i + 1}</span>人=<span class="tpl">${scores[i]}</span> "</span>)
+    <span class="fn">println</span>()
+}</code></code></pre></details><details><summary>第 5 章 · 例 5-1 Main.kt</summary><pre><code><code><span class="cmt">// 用途：演示块体函数、表达式体函数与 Unit 返回</span>
+<span class="kw">fun</span> <span class="fn">add</span>(a: <span class="typ">Int</span>, b: <span class="typ">Int</span>): <span class="typ">Int</span> { <span class="kw">return</span> a + b }
+<span class="kw">fun</span> <span class="fn">double</span>(x: <span class="typ">Int</span>) = x * <span class="num">2</span>
+<span class="kw">fun</span> <span class="fn">log</span>(s: <span class="typ">String</span>) { <span class="fn">println</span>(<span class="str">"日志：<span class="tpl">$s</span>"</span>) }
+
+<span class="kw">fun</span> <span class="fn">main</span>() {
+    <span class="fn">println</span>(<span class="fn">add</span>(<span class="num">2</span>, <span class="num">3</span>)); <span class="fn">println</span>(<span class="fn">double</span>(<span class="num">4</span>)); <span class="fn">log</span>(<span class="str">"开始"</span>)
+}</code></code></pre></details><details><summary>第 6 章 · 例 6-1 Main.kt</summary><pre><code><code><span class="cmt">// 用途：演示类定义、主构造与对象创建</span>
+<span class="kw">class</span> <span class="typ">Student</span>(<span class="kw">val</span> name: <span class="typ">String</span>, <span class="kw">val</span> age: <span class="typ">Int</span>) {
+    <span class="kw">fun</span> <span class="fn">introduce</span>(): <span class="typ">String</span> = <span class="str">"我是<span class="tpl">$name</span>，今年<span class="tpl">$age</span> 岁"</span>
+}
+
+<span class="kw">fun</span> <span class="fn">main</span>() {
+    <span class="kw">val</span> s = <span class="typ">Student</span>(<span class="str">"小明"</span>, <span class="num">20</span>)
+    <span class="fn">println</span>(s.<span class="fn">introduce</span>())
+}</code></code></pre></details><details><summary>第 7 章 · 例 7-1 Main.kt</summary><pre><code><code><span class="cmt">// 用途：演示 open 与 override</span>
+<span class="kw">open</span> <span class="kw">class</span> <span class="typ">Person</span>(<span class="kw">val</span> name: <span class="typ">String</span>) {
+    <span class="kw">open</span> <span class="kw">fun</span> <span class="fn">role</span>(): <span class="typ">String</span> = <span class="str">"人员"</span>
+}
+
+<span class="kw">class</span> <span class="typ">Student</span>(name: <span class="typ">String</span>) : <span class="typ">Person</span>(name) {
+    <span class="kw">override</span> <span class="kw">fun</span> <span class="fn">role</span>(): <span class="typ">String</span> = <span class="str">"学生"</span>
+}
+
+<span class="kw">fun</span> <span class="fn">main</span>() { <span class="fn">println</span>(<span class="typ">Student</span>(<span class="str">"李雷"</span>).<span class="fn">role</span>()) }</code></code></pre></details><details><summary>第 8 章 · 例 8-1 Main.kt</summary><pre><code><code><span class="cmt">// 用途：演示数据类自动生成的 toString / equals / copy</span>
+<span class="kw">data</span> <span class="kw">class</span> <span class="typ">User</span>(<span class="kw">val</span> name: <span class="typ">String</span>, <span class="kw">val</span> phone: <span class="typ">String</span>)
+
+<span class="kw">fun</span> <span class="fn">main</span>() {
+    <span class="kw">val</span> u = <span class="typ">User</span>(<span class="str">"小明"</span>, <span class="str">"13812345678"</span>)
+    <span class="fn">println</span>(u)
+    <span class="fn">println</span>(u == <span class="typ">User</span>(<span class="str">"小明"</span>, <span class="str">"13812345678"</span>))
+    <span class="fn">println</span>(u.<span class="fn">copy</span>(name = <span class="str">"小红"</span>))
+}</code></code></pre></details><details><summary>第 9 章 · 例 9-1 Main.kt</summary><pre><code><code><span class="cmt">// 用途：演示非空类型与可空类型</span>
+<span class="kw">fun</span> <span class="fn">main</span>() {
+    <span class="kw">val</span> a: <span class="typ">String</span> = <span class="str">"hello"</span>
+    <span class="kw">val</span> b: <span class="typ">String</span>? = <span class="kw">null</span>
+    <span class="fn">println</span>(a.length)
+    <span class="fn">println</span>(b?.length ?: <span class="num">0</span>)
+}</code></code></pre></details><details><summary>第 10 章 · 例 10-1 Main.kt</summary><pre><code><code><span class="cmt">// 用途：演示泛型函数与泛型类的类型推断</span>
+<span class="kw">fun</span> &lt;<span class="typ">T</span>&gt; <span class="fn">first</span>(xs: <span class="typ">List</span>&lt;<span class="typ">T</span>&gt;): <span class="typ">T</span> = xs.<span class="fn">first</span>()
+<span class="kw">class</span> <span class="typ">Box</span>&lt;<span class="typ">T</span>&gt;(<span class="kw">val</span> value: <span class="typ">T</span>)
+
+<span class="kw">fun</span> <span class="fn">main</span>() {
+    <span class="fn">println</span>(<span class="fn">first</span>(<span class="fn">listOf</span>(<span class="str">"Kotlin"</span>, <span class="str">"Java"</span>)))
+    <span class="fn">println</span>(<span class="fn">first</span>(<span class="fn">listOf</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>)))
+    <span class="fn">println</span>(<span class="typ">Box</span>(<span class="num">42</span>).value)
+}</code></code></pre></details></section>
+<section class="appendix-sec"><h2>术语速查</h2><div class="kv-grid"><div><b>val / var</b><span>val 初始化后不能重新赋值；var 可重新赋值。默认优先 val。</span></div><div><b>字符串模板</b><span>用 $name 或 ${expression} 把变量或表达式嵌入字符串。</span></div><div><b>可空类型</b><span>在类型后加 ? 表示允许 null；用 ?.、?:、!! 或 if 收窄处理。</span></div><div><b>Lambda</b><span>可作为值传递的函数表达式，常与集合 filter / map / forEach 配合。</span></div><div><b>数据类</b><span>用 data class 自动获得 equals、hashCode、toString、copy 与解构能力。</span></div><div><b>伴生对象</b><span>companion object 中的成员属于类而非实例，可通过类名访问。</span></div><div><b>扩展函数</b><span>在不修改原类源码的前提下为类型增加函数，使用时需 import。</span></div><div><b>Sequence</b><span>惰性序列，适合多步链式处理；终结操作触发求值。</span></div><div><b>协程</b><span>可挂起的并发执行方式；挂起不等于阻塞线程。</span></div></div></section></main><footer class="doc-foot">
+  <div class="doc-foot-in"><span>© 2026 Kotlin 编程基础课程教学网 · <b>李维勇</b>（liwy@njcit.cn） 版权所有</span><span>Copyright © 2026 Li Weiyong (liwy@njcit.cn). All rights reserved.</span></div>
+</footer><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="dc-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="dc-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+</svg>
+<script>
+(function () {
+  function apply() {
+    var u = /[?&]theme=(dark|light)/.exec(location.search);
+    var t = u ? u[1] : null;
+    if (!t) { try { t = localStorage.getItem('kt-theme'); } catch (e) {} }
+    document.documentElement.dataset.theme = (t === 'dark' || t === 'light') ? t : 'light';
+  }
+  apply();
+  var btn = document.getElementById('themeToggleDoc');
+  if (btn) btn.addEventListener('click', function () {
+    var d = document.documentElement.dataset.theme === 'dark';
+    document.documentElement.dataset.theme = d ? 'light' : 'dark';
+    try { localStorage.setItem('kt-theme', d ? 'light' : 'dark'); } catch (e) {}
+  });
+})();
+</script></body></html>

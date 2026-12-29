@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="300" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">Kotlin 基本类型全景（本章涉及 6 类）</text>
+<rect x="25" y="55" width="180" height="90" class="box"/><text x="115" y="78" class="k" text-anchor="middle">整数 Integer</text>
+<text x="40" y="104" class="s">Byte / Short / Int / Long</text><text x="40" y="126" class="l">例：val n = 12  → Int</text>
+<rect x="225" y="55" width="180" height="90" class="box"/><text x="315" y="78" class="k" text-anchor="middle">浮点 Floating-point</text>
+<text x="240" y="104" class="s">Float / Double</text><text x="240" y="126" class="l">例：val p = 3.5  → Double</text>
+<rect x="425" y="55" width="175" height="90" class="box"/><text x="512" y="78" class="k" text-anchor="middle">布尔 Boolean</text>
+<text x="440" y="104" class="s">true / false</text><text x="440" y="126" class="l">用于比较与逻辑运算</text>
+<rect x="620" y="55" width="215" height="90" class="box"/><text x="727" y="78" class="k" text-anchor="middle">字符与字符串</text>
+<text x="635" y="104" class="s">Char: 'A'　String: "文本"</text><text x="635" y="126" class="l">String 支持模板插值</text>
+<rect x="25" y="175" width="810" height="80" class="boxg"/><text x="40" y="200" class="s">本章主线：Int（件数）　Double（单价，仅用于演示精度陷阱）　String（输入与输出）　Boolean（校验结果）</text>
+<text x="40" y="226" class="l">金额计算最终落点不是 Double，而是 2.6 节的 BigDecimal——图中 Double 框用灰阶表示"不推荐用于金额"。</text>
+<text x="25" y="282" class="l">依据：Kotlin 导览 Basic types（kotlinlang.org/docs/kotlin-tour-basic-types.html）</text>
+</svg>

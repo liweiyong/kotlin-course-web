@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="300" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">runCatching 的成功与失败分支</text><rect x="30" y="70" width="200" height="58" class="box"/>
+<text x="130.0" y="92" class="k" text-anchor="middle">runCatching { 业务 }</text>
+<text x="130.0" y="117" class="l" text-anchor="middle">把异常变成值</text>
+<rect x="300" y="50" width="220" height="54" class="box"/>
+<text x="410.0" y="72" class="k" text-anchor="middle">onSuccess { ... }</text>
+<text x="410.0" y="93" class="l" text-anchor="middle">成功分支</text>
+<rect x="300" y="130" width="220" height="54" class="boxg"/>
+<text x="410.0" y="152" class="s" text-anchor="middle">onFailure { ... }</text>
+<text x="410.0" y="173" class="l" text-anchor="middle">失败分支</text>
+<rect x="590" y="50" width="240" height="54" class="box"/>
+<text x="710.0" y="72" class="k" text-anchor="middle">getOrElse { 默认值 }</text>
+<text x="710.0" y="93" class="l" text-anchor="middle">取值并兜底</text>
+<rect x="590" y="130" width="240" height="54" class="boxg"/>
+<text x="710.0" y="152" class="s" text-anchor="middle">isFailure / exceptionOrNull</text>
+<text x="710.0" y="173" class="l" text-anchor="middle">检查结果与异常</text>
+<path d="M230,92 C260,92 265,77 298,77" class="arr"/>
+<path d="M230,105 C260,105 265,157 298,157" class="arrg"/>
+<path d="M520,77 C550,77 560,77 588,77" class="arr"/>
+<path d="M520,157 C550,157 560,157 588,157" class="arrg"/>
+<text x="30" y="265" class="w">反模式：catch 后不处理、吞异常、catch Exception 过宽、用异常做正常流程控制。</text>
+<text x="25" y="286" class="l">元素为 runCatching 主框与四个结果处理框；箭头表示成功/失败分支。</text>
+</svg>

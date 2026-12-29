@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="310" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">Lambda 的逐步化简过程</text><rect x="25" y="55" width="240" height="52" class="box"/>
+<text x="145.0" y="77" class="k" text-anchor="middle">完整形式</text>
+<text x="145.0" y="96" class="l" text-anchor="middle">{ x: Int -&gt; x * 2 }</text>
+<rect x="305" y="55" width="240" height="52" class="boxg"/>
+<text x="425.0" y="77" class="s" text-anchor="middle">省略参数类型</text>
+<text x="425.0" y="96" class="l" text-anchor="middle">{ x -&gt; x * 2 }</text>
+<rect x="585" y="55" width="240" height="52" class="box"/>
+<text x="705.0" y="77" class="k" text-anchor="middle">单参数 using it</text>
+<text x="705.0" y="96" class="l" text-anchor="middle">{ it * 2 }</text>
+<rect x="25" y="175" width="380" height="52" class="boxg"/>
+<text x="215.0" y="197" class="s" text-anchor="middle">尾随 Lambda：f(3) { it + 1 }</text>
+<text x="215.0" y="216" class="l" text-anchor="middle">函数最后一个参数是函数时</text>
+<rect x="445" y="175" width="380" height="52" class="box"/>
+<text x="635.0" y="197" class="k" text-anchor="middle">函数类型：(Int) -&gt; Int</text>
+<text x="635.0" y="216" class="l" text-anchor="middle">输入 Int，返回 Int</text>
+<path d="M265,81 L303,81" class="arr"/>
+<path d="M545,81 L583,81" class="arr"/>
+<path d="M705,107 C705,145 215,145 215,173" class="arrg"/>
+<text x="30" y="270" class="l">化简只改变写法，不改变语义；团队协作用哪种形式要统一。</text>
+<text x="25" y="296" class="l">元素为 5 个Lambda形态方框；箭头表示从完整到简写的化简方向。</text>
+</svg>

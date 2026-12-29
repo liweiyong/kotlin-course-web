@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="320" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">List / Set / Map 与只读、可变版本</text><rect x="30" y="55" width="245" height="58" class="box"/>
+<text x="152.5" y="77" class="k" text-anchor="middle">listOf / mutableListOf</text>
+<text x="152.5" y="102" class="l" text-anchor="middle">有序、可重复</text>
+<rect x="305" y="55" width="245" height="58" class="box"/>
+<text x="427.5" y="77" class="k" text-anchor="middle">setOf / mutableSetOf</text>
+<text x="427.5" y="102" class="l" text-anchor="middle">去重、无序</text>
+<rect x="580" y="55" width="250" height="58" class="box"/>
+<text x="705.0" y="77" class="k" text-anchor="middle">mapOf / mutableMapOf</text>
+<text x="705.0" y="102" class="l" text-anchor="middle">键值对映射</text>
+<rect x="30" y="160" width="245" height="58" class="boxg"/>
+<text x="152.5" y="182" class="s" text-anchor="middle">只读接口：不能 add / remove</text>
+<text x="152.5" y="207" class="l" text-anchor="middle">但底层对象可能被改</text>
+<rect x="305" y="160" width="245" height="58" class="boxg"/>
+<text x="427.5" y="182" class="s" text-anchor="middle">判断依据：是否需要唯一性</text>
+<text x="427.5" y="207" class="l" text-anchor="middle">重复元素自动合并</text>
+<rect x="580" y="160" width="250" height="58" class="boxg"/>
+<text x="705.0" y="182" class="s" text-anchor="middle">取值：map[key] 返回可空</text>
+<text x="705.0" y="207" class="l" text-anchor="middle">getValue 找不到会抛异常</text>
+<path d="M152,113 L152,158" class="arrg"/>
+<path d="M427,113 L427,158" class="arrg"/>
+<path d="M705,113 L705,158" class="arrg"/>
+<text x="30" y="265" class="k">选型口诀：要顺序用 List，要唯一用 Set，要按名字查找用 Map。</text>
+<text x="25" y="306" class="l">元素为三组集合对照框；箭头表示从接口到使用注意的对应关系。</text>
+</svg>

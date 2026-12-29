@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="300" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">集合高阶函数的加工流水线</text><rect x="25" y="70" width="150" height="54" class="box"/>
+<text x="100.0" y="92" class="k" text-anchor="middle">源集合</text>
+<text x="100.0" y="113" class="l" text-anchor="middle">List&lt;Int&gt;</text>
+<rect x="215" y="70" width="150" height="54" class="boxg"/>
+<text x="290.0" y="92" class="s" text-anchor="middle">map</text>
+<text x="290.0" y="113" class="l" text-anchor="middle">每个元素变形</text>
+<rect x="405" y="70" width="150" height="54" class="boxg"/>
+<text x="480.0" y="92" class="s" text-anchor="middle">filter</text>
+<text x="480.0" y="113" class="l" text-anchor="middle">保留符合条件</text>
+<rect x="595" y="70" width="150" height="54" class="box"/>
+<text x="670.0" y="92" class="k" text-anchor="middle">fold</text>
+<text x="670.0" y="113" class="l" text-anchor="middle">聚合成一个值</text>
+<rect x="25" y="180" width="720" height="54" class="boxg"/>
+<text x="385.0" y="212" class="s" text-anchor="middle">scores.map { it * 2 }.filter { it &gt; 100 }.fold(0) { acc, x -&gt; acc + x }</text>
+<path d="M175,97 L213,97" class="arr"/>
+<path d="M365,97 L403,97" class="arr"/>
+<path d="M555,97 L593,97" class="arr"/>
+<text x="25" y="270" class="l">中间集合是惰性链式的一部分，但 Kotlin 的 List 版本每一步都会产生新 List。</text>
+<text x="25" y="286" class="l">元素为 4 个处理步骤框与 1 行链式代码；箭头表示数据流向。</text>
+</svg>

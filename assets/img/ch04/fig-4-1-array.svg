@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 280" width="860" height="280" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="280" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">Array 的下标与内存连续存放</text><rect x="30" y="70" width="130" height="50" class="box"/>
+<text x="95.0" y="92" class="k" text-anchor="middle">scores</text>
+<text x="95.0" y="109" class="l" text-anchor="middle">数组变量</text>
+<rect x="240" y="60" width="110" height="66" class="boxg"/>
+<text x="295.0" y="82" class="s" text-anchor="middle">0</text>
+<text x="295.0" y="115" class="l" text-anchor="middle">88</text>
+<rect x="360" y="60" width="110" height="66" class="boxg"/>
+<text x="415.0" y="82" class="s" text-anchor="middle">1</text>
+<text x="415.0" y="115" class="l" text-anchor="middle">92</text>
+<rect x="480" y="60" width="110" height="66" class="boxg"/>
+<text x="535.0" y="82" class="s" text-anchor="middle">2</text>
+<text x="535.0" y="115" class="l" text-anchor="middle">60</text>
+<rect x="600" y="60" width="110" height="66" class="boxg"/>
+<text x="655.0" y="82" class="s" text-anchor="middle">3</text>
+<text x="655.0" y="115" class="l" text-anchor="middle">40</text>
+<path d="M160,95 L238,95" class="arr"/>
+<text x="240" y="160" class="k">下标从 0 开始：scores[0] 是第一个元素，scores[4] 越界。</text>
+<text x="240" y="195" class="l">数组长度固定：创建时给定 size，之后不能增删。</text>
+<text x="240" y="230" class="l">遍历优先用 for (s in scores)；需要下标时用 scores.indices。</text>
+<text x="25" y="266" class="l">元素为变量框与 4 个连续格子；箭头表示变量指向数组首地址。</text>
+</svg>

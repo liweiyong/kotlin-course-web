@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="300" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">调试器单步执行与条件断点</text><rect x="30" y="60" width="190" height="54" class="box"/>
+<text x="125.0" y="82" class="k" text-anchor="middle">设置断点</text>
+<text x="125.0" y="103" class="l" text-anchor="middle">行号旁单击</text>
+<rect x="260" y="60" width="190" height="54" class="boxg"/>
+<text x="355.0" y="82" class="s" text-anchor="middle">运行到断点</text>
+<text x="355.0" y="103" class="l" text-anchor="middle">程序暂停</text>
+<rect x="490" y="60" width="160" height="54" class="box"/>
+<text x="570.0" y="82" class="k" text-anchor="middle">查看变量</text>
+<text x="570.0" y="103" class="l" text-anchor="middle">i / sum 当前值</text>
+<rect x="690" y="60" width="140" height="54" class="box"/>
+<text x="760.0" y="82" class="k" text-anchor="middle">单步执行</text>
+<text x="760.0" y="103" class="l" text-anchor="middle">Step Over</text>
+<rect x="260" y="170" width="390" height="54" class="boxg"/>
+<text x="455.0" y="192" class="s" text-anchor="middle">条件断点：i == 5 时才暂停</text>
+<text x="455.0" y="213" class="l" text-anchor="middle">跳过前 4 次循环</text>
+<path d="M220,87 L258,87" class="arr"/>
+<path d="M450,87 L488,87" class="arr"/>
+<path d="M650,87 L688,87" class="arr"/>
+<path d="M355,114 C355,150 355,150 355,168" class="arrg"/>
+<text x="30" y="260" class="l">断点不是“程序出错”，而是让程序在指定位置暂停，方便观察变量如何变化。</text>
+<text x="25" y="286" class="l">元素为 5 个流程方框；箭头表示调试动作顺序。</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 375" width="860" height="375" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="375" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="28" class="t">运算符优先级阶梯（由高到低，同级左结合）</text>
+<rect x="40" y="48" width="500" height="38" class="box"/><text x="55" y="73" class="k">第 1 级　一元前缀：+ - ! （如 -count、!isPass）</text>
+<rect x="80" y="96" width="460" height="38" class="boxg"/><text x="95" y="121" class="s">第 2 级　算术：* / %</text>
+<rect x="120" y="144" width="420" height="38" class="boxg"/><text x="135" y="169" class="s">第 3 级　算术：+ -</text>
+<rect x="160" y="192" width="380" height="38" class="boxg"/><text x="175" y="217" class="s">第 4 级　比较：&gt; &lt; &gt;= &lt;= == !=</text>
+<rect x="200" y="240" width="340" height="38" class="boxg"/><text x="215" y="265" class="s">第 5 级　逻辑与 &amp;&amp;　第 6 级　逻辑或 ||</text>
+<rect x="240" y="288" width="300" height="38" class="boxg"/><text x="255" y="313" class="s">第 7 级　赋值：= += -= *= /=</text>
+<text x="590" y="80" class="l">不确定优先级时，</text><text x="590" y="102" class="l">用括号明确意图：</text>
+<text x="590" y="124" class="k">(a + b) * c</text>
+<text x="590" y="160" class="l">赋值方向：</text><text x="590" y="182" class="k">a += b</text>
+<text x="590" y="204" class="l">等价于</text><text x="590" y="226" class="k">a = a + b</text>
+<text x="40" y="352" class="l">类比：像四则运算先乘除后加减，优先级决定先算谁；同级从左到右依次算。</text>
+</svg>

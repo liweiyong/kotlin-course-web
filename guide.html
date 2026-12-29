@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>课程学习指南 · Kotlin 编程基础</title>
+<link rel="stylesheet" href="css/docs.css" />
+<style>
+.doc-body{
+    --bg:#f6f7f9; --card:#fff; --line:#e2e8f0;
+    --text:#0f172a; --text-2:#475569; --text-3:#94a3b8;
+    --purple:#7c3aed; --purple-bg:#f5f3ff;
+    --blue:#2563eb; --blue-bg:#eff6ff;
+    --green:#059669; --green-bg:#ecfdf5;
+    --orange:#d97706; --orange-bg:#fffbeb;
+    --red:#dc2626; --red-bg:#fef2f2;
+    --teal:#0891b2; --teal-bg:#ecfeff;
+  }
+
+.doc-body *{box-sizing:border-box;}
+.doc-body{background:var(--bg);color:var(--text);font-size:14px;line-height:1.75;font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.doc-body .wrap{max-width:1140px;margin:0 auto;padding:0 20px 60px;}
+.doc-body .hero{background:linear-gradient(135deg,#2b1a63 0%,#6d28d9 52%,#a855f7 100%);color:#fff;padding:40px 0 32px;}
+.doc-body .hero .wrap{padding-bottom:0;}
+.doc-body .badge{display:inline-block;font-size:12px;letter-spacing:.4px;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.34);padding:3px 11px;border-radius:20px;margin-bottom:12px;}
+.doc-body .hero h1{margin:0 0 6px;font-size:29px;letter-spacing:.5px;}
+.doc-body .hero h2{margin:0 0 10px;font-size:15.5px;font-weight:400;color:rgba(255,255,255,.9);}
+.doc-body .hero p.sub{margin:0;color:rgba(255,255,255,.82);font-size:13.5px;}
+.doc-body .kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+.doc-body .kpi{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:10px;
+    padding:8px 16px;min-width:96px;text-align:center;}
+.doc-body .kpi b{display:block;font-size:19px;line-height:1.35;}
+.doc-body .kpi span{font-size:11.5px;color:rgba(255,255,255,.84);}
+.doc-body .actions{margin-top:18px;}
+.doc-body .actions button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);
+    border-radius:8px;padding:7px 16px;font-size:13px;cursor:pointer;font-family:inherit;margin-right:8px;}
+.doc-body .actions button:hover{background:rgba(255,255,255,.28);}
+.doc-body .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:22px;}
+.doc-body .toc-title{font-size:11.5px;color:var(--text-3);letter-spacing:1px;margin-bottom:9px;}
+.doc-body .toc-list{display:flex;flex-wrap:wrap;gap:8px;}
+.doc-body .toc-list a{font-size:12.5px;color:var(--purple);text-decoration:none;background:var(--purple-bg);
+    border-radius:6px;padding:4px 11px;white-space:nowrap;}
+.doc-body .toc-list a:hover{background:#e8e0ff;}
+.doc-body .sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:22px;}
+.doc-body .sec > h2{margin:0 0 4px;font-size:19px;color:#2b1a63;display:flex;align-items:center;gap:9px;}
+.doc-body .sec > h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;
+    background:var(--purple);color:#fff;border-radius:7px;font-size:13px;}
+.doc-body .sec > .lead{margin:0 0 16px;color:var(--text-2);font-size:13.5px;padding-left:35px;}
+.doc-body h3.blk{margin:20px 0 8px;font-size:15.5px;color:#2b1a63;padding-left:10px;border-left:4px solid var(--purple);}
+.doc-body table{width:100%;border-collapse:collapse;background:#fff;font-size:13px;border:1px solid var(--line);
+    border-radius:8px;overflow:hidden;margin:10px 0 6px;}
+.doc-body th{background:#f4f1fb;color:#334155;font-weight:600;text-align:left;}
+.doc-body th{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top;}
+.doc-body td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top;}
+.doc-body tr:last-child td{border-bottom:0;}
+.doc-body td code{background:#f1f3f6;border-radius:3px;padding:1px 5px;font-size:12.5px;
+    font-family:"SF Mono",Menlo,Consolas,monospace;}
+.doc-body li code{background:#f1f3f6;border-radius:3px;padding:1px 5px;font-size:12.5px;
+    font-family:"SF Mono",Menlo,Consolas,monospace;}
+.doc-body p code{background:#f1f3f6;border-radius:3px;padding:1px 5px;font-size:12.5px;
+    font-family:"SF Mono",Menlo,Consolas,monospace;}
+.doc-body tbody tr:hover{background:#fafbfd;}
+.doc-body .box{border-radius:9px;padding:11px 15px;font-size:13px;margin:12px 0;border-left:4px solid var(--orange);
+    background:var(--orange-bg);color:#7c4a03;}
+.doc-body .box.blue{border-left-color:var(--blue);background:var(--blue-bg);color:#1c3d7a;}
+.doc-body .box.green{border-left-color:var(--green);background:var(--green-bg);color:#0b5f37;}
+.doc-body .box.red{border-left-color:var(--red);background:var(--red-bg);color:#8f1d1d;}
+.doc-body .box.purple{border-left-color:var(--purple);background:var(--purple-bg);color:#4c1d95;}
+.doc-body .step{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.doc-body .step .s{flex:1 1 200px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px 13px;}
+.doc-body .step .s .n{font-size:11px;color:#fff;background:var(--purple);border-radius:5px;padding:1px 7px;}
+.doc-body .step .s .t{font-size:13.5px;font-weight:600;color:#243348;margin:6px 0 3px;}
+.doc-body .step .s .d{font-size:12.5px;color:var(--text-2);}
+.doc-body details{border:1px solid var(--line);border-radius:9px;margin-bottom:9px;background:#fcfcfd;}
+.doc-body details[open]{background:#fff;}
+.doc-body summary{cursor:pointer;padding:10px 13px;font-size:14px;font-weight:600;color:#22303f;
+    list-style:none;position:relative;padding-left:30px;border-radius:9px;}
+.doc-body summary::-webkit-details-marker{display:none;}
+.doc-body summary::before{content:"▸";position:absolute;left:12px;top:10px;color:var(--text-3);font-size:12px;transition:transform .15s;}
+.doc-body details[open] > summary::before{transform:rotate(90deg);color:var(--purple);}
+.doc-body summary:hover{background:#f4f1fb;}
+.doc-body details > .dbody{padding:2px 16px 14px 16px;}
+.doc-body .cm{margin:0 0 4px;font-size:13px;color:var(--text-2);}
+.doc-body .cm b{color:#243348;display:inline-block;min-width:78px;}
+.doc-body .chip{display:inline-block;background:#eef2f7;color:#41526b;border-radius:20px;padding:1px 9px;font-size:11.5px;margin-right:5px;}
+.doc-body .chip.b{background:var(--blue-bg);color:#1c3d7a;}
+.doc-body .chip.g{background:var(--green-bg);color:#0b5f37;}
+.doc-body .chip.r{background:var(--red-bg);color:#8f1d1d;}
+.doc-body .chip.p{background:var(--purple-bg);color:#4c1d95;}
+.doc-body .chip.t{background:var(--teal-bg);color:#075e73;}
+.doc-body .partbar{margin:24px 0 10px;padding:10px 16px;border-radius:9px;color:#fff;font-size:15px;font-weight:600;letter-spacing:.5px;}
+.doc-body .partbar.a{background:linear-gradient(90deg,#5b21b6,#8b5cf6);}
+.doc-body .partbar.b{background:linear-gradient(90deg,#0e7490,#0891b2);}
+.doc-body footer{text-align:center;color:var(--text-3);font-size:12.5px;padding:26px 0 10px;border-top:1px solid var(--line);line-height:1.9;}
+@media (max-width:680px){.doc-body .hero h1{font-size:21px;}
+.doc-body .sec{padding:15px;}
+.doc-body .hero{padding:28px 0 24px;}}
+@media print{.doc-body{background:#fff;font-size:10.5pt}
+.doc-body .toc{display:none;}
+.doc-body .actions{display:none;}
+.doc-body .sec{border:1px solid #ccc;}
+.doc-body details{break-inside:avoid;}
+.doc-body details[open]{background:#fff;}
+.doc-body .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.doc-body .partbar{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+
+  }
+
+
+</style>
+</head>
+<body>
+<header class="doc-top">
+  <a class="doc-back" href="index.html"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>返回课程首页</a>
+  <div class="doc-top-title">课程学习指南 · Kotlin 编程基础</div>
+  <nav class="doc-quick" aria-label="配套资源导航">
+    <a href="guide.html">学习指南</a><a href="appendix.html">附录速查</a><a href="source.html">配套源码</a>
+  </nav>
+  <button class="doc-theme" id="themeToggleDoc" type="button" aria-label="切换深浅主题" title="切换主题">
+    <svg class="ic-sun"><use href="#dc-sun"/></svg><svg class="ic-moon"><use href="#dc-moon"/></svg>
+  </button>
+</header>
+<main class="doc-body" data-doc="guide">
+
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">单册 · 96 学时 · 10 章 · Kotlin 2.5.0 / AGP 9.5.3 · 任务驱动 · 第 2 版</div>
+    <h1>《Kotlin编程基础》教材写作提纲与全书结构</h1>
+    <h2>高职计算机类专业 · 零基础适用 · 96 学时（一学期）· 单册 10 章 · 4 教学模块</h2>
+    <p class="sub">开发环境：<b>Android Studio + Kotlin 2.5.0</b> ｜ 工程形态：<b>Kotlin/JVM 控制台项目</b>（纯语言基础，不涉及 Android 应用开发）<br>
+      辅助编程：<b>Qoder CN</b>（编码期副驾驶） ｜ AIGC 答疑：<b>DeepSeek</b>（答疑期老师） ｜ 双 AI 融入每一个实训任务</p>
+    <div class="kpis">
+      <div class="kpi"><b>4</b><span>教学模块</span></div>
+      <div class="kpi"><b>10</b><span>章</span></div>
+      <div class="kpi"><b>61</b><span>教学任务</span></div>
+      <div class="kpi"><b>96</b><span>总学时</span></div>
+      <div class="kpi"><b>8</b><span>统一章节体例</span></div>
+      <div class="kpi"><b>0</b><span>综合实战章</span></div>
+    </div>
+    <div class="actions">
+      <button id="toggleAll">全部展开</button>
+      <button id="printBtn">打印 / 导出 PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+
+
+<!-- ============ 一 ============ -->
+<section class="sec" id="s1">
+  <h2><span class="no">一</span>教材定位与方案确认</h2>
+  <p class="lead">先锁定"给谁用、用什么技术、按什么标准写"，再谈结构。本节决策项是全书编写的强制约束。</p>
+
+  <h3 class="blk">1.1 教材基础信息</h3>
+  <table>
+    <tbody><tr><th style="width:118px;">项目</th><th>内容</th></tr>
+    <tr><td>教材名称</td><td>《Kotlin编程基础》（单册，10 章，不分上下册）</td></tr>
+    <tr><td>适用对象</td><td>高职（专科）计算机应用技术、软件技术、人工智能技术应用等专业，<b>零编程基础</b>学生；一学期完成</td></tr>
+    <tr><td>课程性质</td><td>专业基础课（理实一体化），<b>96 学时</b>（16 周 × 6 学时，或 12 周 × 8 学时）</td></tr>
+    <tr><td>技术栈<br>（统一底座）</td><td>Kotlin <b>2.5.0</b> · Kotlin/JVM 控制台工程 · JUnit 5 单元测试 · Git<br>
+      <b>不涉及 Android 应用开发</b>（无 Activity / Compose / Room / 网络请求），仅以 Android Studio 作为 Kotlin 代码编辑与运行环境</td></tr>
+    <tr><td>环境版本基线</td><td>Android Studio Rabbit 2（当前稳定版）· Kotlin 2.5.0 · AGP 9.5.3 · Gradle 9.6.0 · JDK 17 · SDK Build Tools 36.0.0 · API 37<br>
+      <span style="color:#94a3b8;font-size:12.5px;">AGP 作为环境基线登记，供后续 Android 课程衔接；本教材工程为 Kotlin/JVM，不依赖 AGP 构建</span></td></tr>
+    <tr><td>AI 工具</td><td><b>Qoder CN</b>（AI 代码辅助：补全 / 生成 / 解释 / 重构 / 生成测试 / 代码评审）<br>
+      <b>DeepSeek</b>（智能答疑：概念类比 / 报错解析 / 方案对比 / 出题自测 / 提示词优化）</td></tr>
+    <tr><td>学时结构</td><td>4 模块 / 10 章 / 61 个递进任务；理论约 30 + 实训约 66（实训占比约 69%）；<b>不设综合实战章</b></td></tr>
+    <tr><td>编写依据</td><td>国家职业教育教材建设与管理办法、职业教育专业教学标准、1+X 移动应用开发职业技能等级标准（语言基础模块）、企业 Kotlin 编码规范</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">1.2 编写指导思想（四条底线）</h3>
+  <div class="step">
+    <div class="s"><span class="n">原则 1</span><div class="t">任务引出、任务落地、任务闭环</div><div class="d">任何知识点必须先有需求场景，再有语法讲解，最后回到任务里跑通。禁止"先讲语法后练习"。</div></div>
+    <div class="s"><span class="n">原则 2</span><div class="t">精讲多练，弱化晦涩理论</div><div class="d">泛型型变、协程调度、内联类等只保留"够用即可"的认知层表述，不做源码级推演。</div></div>
+    <div class="s"><span class="n">原则 3</span><div class="t">可抄、可改、可自查、可纠错</div><div class="d">所有 Kotlin 代码必须能在 Kotlin 2.5.0 环境编译运行，给出预期输出与自检清单；JUnit 测试须真实通过。</div></div>
+    <div class="s"><span class="n">原则 4</span><div class="t">AI 是脚手架，不是代笔</div><div class="d">每个 AI 环节给出提示词模板 + 人工验证要点；Kotlin 版本演进快，"跑通 + 读懂 + 记录"是硬性验收条件。</div></div>
+  </div>
+
+  <h3 class="blk">1.3 本版方案确认记录（决策项与取舍理由）</h3>
+  <table>
+    <tbody><tr><th style="width:48px;">序</th><th style="width:136px;">决策项</th><th style="width:150px;">确认结果</th><th>对教材编写的具体影响 / 为什么不选另一条路</th></tr>
+    <tr><td>1</td><td>分册方式</td><td><b>单册 10 章</b></td><td>按一学期 96 学时组织为一册，便于教学管理与教材征订。<b>不分册</b>意味着章节编号连续 1–10，附录与源码包统一编目。</td></tr>
+    <tr><td>2</td><td>课程范围</td><td><b>仅 Kotlin 语言基础</b></td><td>删除原 Android 应用开发全部内容（Activity / Compose / Room / 网络 / 导航 / 发布）与三个综合实战章。教材定位为"Kotlin 语言入门"，不为 Android 开发做铺垫式讲解。</td></tr>
+    <tr><td>3</td><td>综合实战</td><td><b>不设综合实战章</b></td><td>学生能力验收落到每章课堂实训与课末阶段测评，不用跨章大项目。这样 96 学时可全部用于语言基础训练，避免"项目做不完、语法没学会"。</td></tr>
+    <tr><td>4</td><td>IDE 与工程形态</td><td><b>Android Studio + Kotlin/JVM 控制台工程</b></td><td>Android Studio 对 Kotlin 支持开箱即用，零基础学生用 <code>fun main()</code> 即可运行，无需模拟器、无需 Android SDK 权限配置。<b>不选 Android 工程</b>：Activity 生命周期、Manifest、Gradle 插件会让语言课偏离主线。</td></tr>
+    <tr><td>5</td><td>版本基线</td><td>Kotlin <b>2.5.0</b><br>AGP <b>9.5.3</b></td><td>Kotlin 2.5.0（2026-12-02 发布，当前最新稳定版）；AGP 9.5.3（当前稳定版），配套 Gradle 9.6.0 / JDK 17 / SDK Build Tools 36.0.0 / API 37。全书代码示例与源码包按此锁定。</td></tr>
+    <tr><td>6</td><td>AI 工具组合</td><td><b>Qoder CN + DeepSeek</b></td><td>Qoder CN 驻 IDE 做编码期辅助；DeepSeek 做答疑期老师。第 1 章设"AI 工具使用第一课"，每章"AI 加油站"固定落地。</td></tr>
+  </tbody></table>
+  <div class="box purple"><b>与《Java程序设计》的关系：</b>沿用其 8 段式章节体例、任务驱动、双 AI 模式与考核框架，便于同一编写组复用模板与审稿标准；技术内容按 Kotlin 语言自身逻辑重写。<b>Kotlin 不是 Java 的语法糖版</b>——空安全、数据类、扩展、作用域函数必须按 Kotlin 自身设计讲，禁止用 Java 写法逐句翻译。</div>
+</section>
+
+<!-- ============ 二 ============ -->
+<section class="sec" id="s2">
+  <h2><span class="no">二</span>全书统一章节体例（8 段式）</h2>
+  <p class="lead">每章严格按以下 8 个板块顺序编写，板块名称、顺序、功能均不得增删调换；与《Java程序设计》保持同一体例。</p>
+
+  <table>
+    <tbody><tr>
+      <th style="width:42px;">序</th><th style="width:108px;">板块</th><th>编写内容与要求</th>
+      <th style="width:140px;">呈现形式</th><th style="width:140px;">AI 融入点</th>
+    </tr>
+    <tr><td>1</td><td><b>学习目标</b></td>
+      <td>分 <b>知识 / 能力 / 素养</b> 三类，每类 3–5 条。能力目标必须用可观测行为动词（能独立编写、能调试、能优化）；素养目标覆盖规范意识、AI 使用诚信、代码健壮性。</td>
+      <td>分层列表 + 目标图标</td><td>—</td></tr>
+    <tr><td>2</td><td><b>情境导入</b></td>
+      <td>用真实校园 / 企业场景引出本章任务，以"需求工单 / 用户对话"形式呈现，交代背景、痛点、交付要求。150–300 字，配 1 张场景图或运行输出示意，末尾点明"本章要解决什么问题"。</td>
+      <td>场景图 + 对话气泡</td><td>可用 DeepSeek 把模糊需求扩写成需求清单</td></tr>
+    <tr><td>3</td><td><b>知识储备</b></td>
+      <td><b>只讲任务必需的</b>。每个知识点按"概念一句话 → 语法格式 → 最小示例 → 使用注意"四件套组织，语法一律表格化。Kotlin 特有机制必须用对照表讲清"和 Java 有什么不同、为什么这样设计"。</td>
+      <td>语法速查表 + 最小代码块</td><td>标注"此处可让 Qoder CN 生成对照示例"</td></tr>
+    <tr><td>4</td><td><b>任务实施</b></td>
+      <td>核心板块。每章 5–7 个递进任务，每任务拆为 3–6 步；每步给出：任务要求 → 操作步骤 → <b>完整可运行代码（中文注释）</b> → 运行结果 → <b>重点元素讲解</b>（易错点、为什么这样写、改错演练）。</td>
+      <td>步骤编号 + 代码块 + 输出截图</td><td>每任务至少 1 个 AI 辅助点</td></tr>
+    <tr><td>5</td><td><b>课堂实训</b></td>
+      <td>当堂完成的<b>变式任务</b>（改需求 / 改数据 / 加功能），30–45 分钟可完成。必须给出验收标准与自检清单。</td>
+      <td>任务卡 + 验收标准表 + 自检勾选表</td><td>允许用 AI 提速，需在实训报告记录 AI 使用情况</td></tr>
+    <tr><td>6</td><td><b>AI 加油站</b></td>
+      <td>面向本章任务的 AI 进阶作业，固定三件套：<b>①提示词模板（可直接复制）②让 AI 做什么 ③人工验证要点（必须编译通过、必须读懂、必须记录）</b>。</td>
+      <td>提示词代码框 + 验证清单</td><td>本章 AI 教学核心落点</td></tr>
+    <tr><td>7</td><td><b>本章小结</b></td>
+      <td>三件套：①知识地图（思维导图）②高频错误清单（报错原文 → 原因 → 解决）③代码规范提醒（命名、注释、格式）。</td>
+      <td>思维导图 + 错误速查表</td><td>留一句"让 AI 帮你复述本章知识地图"的自测提示</td></tr>
+    <tr><td>8</td><td><b>课后习题 + 拓展任务</b></td>
+      <td>三层梯度：<b>基础巩固（必做）→ 能力提升（选做）→ 创新拓展（挑战，给提示不给答案）</b>。题型含选择、判断、程序填空、改错、编程题。</td>
+      <td>分层习题 + 提示卡</td><td>拓展任务中的 AI 协作题</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">2.1 任务实施板块的编写四要素</h3>
+  <div class="step">
+    <div class="s"><span class="n">要素 1</span><div class="t">可运行</div><div class="d">每段代码必须能在 Kotlin 2.5.0 环境编译运行；源码包提供对应 <code>.k</code> 文件与 JUnit 测试，注明运行命令。</div></div>
+    <div class="s"><span class="n">要素 2</span><div class="t">可解释</div><div class="d">代码后必须有"重点元素讲解"，说明关键行的作用与为什么这样写。</div></div>
+    <div class="s"><span class="n">要素 3</span><div class="t">可纠错</div><div class="d">每 2–3 个任务配一处"改错演练"：故意给错代码（如误用 <code>!!</code>、作用域函数误用），让学生改，附正确答案。</div></div>
+    <div class="s"><span class="n">要素 4</span><div class="t">可迁移</div><div class="d">任务结束给出"换一个场景怎么改"的迁移提示，避免学生只会照抄。</div></div>
+  </div>
+
+  <h3 class="blk">2.2 编写红线（审稿对照表）</h3>
+  <table>
+    <tbody><tr><th style="width:108px;">板块</th><th>允许</th><th>禁止</th></tr>
+    <tr><td>知识储备</td><td>表格化语法、最小示例、一句话本质、Kotlin 与 Java 对照表</td><td>大段概念史、源码级原理推演、与任务无关的扩展</td></tr>
+    <tr><td>任务实施</td><td>步骤化、可编译代码、运行结果、易错点讲解</td><td>伪代码、无输出结果的示例、缺依赖的代码片段</td></tr>
+    <tr><td>课堂实训</td><td>变式任务 + 验收标准 + 自检清单</td><td>重复任务实施的原题</td></tr>
+    <tr><td>AI 加油站</td><td>提示词模板 + 验证清单 + 版本核对</td><td>"让 AI 帮你写作业"式导向、无验证步骤、直接粘贴 AI 代码不核对</td></tr>
+    <tr><td>课后习题</td><td>三层分层 + 参考答案（教师用书）</td><td>超出本章知识范围的超纲题</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============ 三 ============ -->
+<section class="sec" id="s3">
+  <h2><span class="no">三</span>双 AI 教学模式设计</h2>
+  <p class="lead">两条线、三步法、四条红线，保证每个实训任务都能落地；针对 Kotlin 版本演进额外加一条"版本核对"。</p>
+
+  <h3 class="blk">3.1 双 AI 分工定位</h3>
+  <table>
+    <tbody><tr><th style="width:104px;">工具</th><th style="width:150px;">定位</th><th>教材中的使用场景</th><th style="width:112px;">出现频次</th></tr>
+    <tr><td><b>Qoder CN</b></td><td>写代码时的副驾驶（编码期）</td>
+      <td>① 生成 data class / 函数骨架 ② 代码补全与行内建议 ③ 选中代码解释 ④ 局部重构（提取函数、Lambda 化简）⑤ 生成 JUnit 测试 ⑥ 代码评审找隐患 ⑦ 生成中文注释与 KDoc</td>
+      <td>每章 1–3 处，配 IDE 操作截图</td></tr>
+    <tr><td><b>DeepSeek</b></td><td>想不通时的老师（答疑期）</td>
+      <td>① Kotlin 概念类比讲解（空安全、扩展、作用域函数）② 编译错误解析（现象→根因→修复→避坑）③ 语法与方案对比表 ④ 出题自测与批改 ⑤ 把模糊需求扩写成需求清单 ⑥ 阶段性学习复盘</td>
+      <td>每章 ≥1 处，含对话示例</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">3.2 上篇 / 下篇的 AI 能力递进（本版按前 / 后半程）</h3>
+  <table>
+    <tbody><tr><th style="width:90px;">阶段</th><th style="width:150px;">AI 能力目标</th><th>教材中的训练方式</th></tr>
+    <tr><td><b>前半程</b><br>第 1–5 章</td><td>学会提问</td><td>重点练"把问题说清楚"：编译错误怎么贴、需求怎么描述、如何追问。AI 主要用于<b>解释与纠错</b>，代码生成占比控制在 30% 以内。<b>第 1 章即开设"AI 工具使用第一课"</b>。</td></tr>
+    <tr><td><b>后半程</b><br>第 6–10 章</td><td>协作开发</td><td>重点练"与 AI 结对"：用 Qoder CN 生成类 / 函数骨架，自己补业务逻辑；用 AI 生成单测与做代码评审；用 AI 排查 Gradle 编译问题。AI 生成占比可提升到 60%，但<b>必须编译通过 + 读懂 + 记录</b>。</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">3.3 AI 使用三步法（每章反复强化）</h3>
+  <div class="step">
+    <div class="s"><span class="n">第 1 步</span><div class="t">先自己写</div><div class="d">先按教材步骤独立完成 ≥1 遍，记录困惑点。带着具体问题去问 AI，不空手提问。</div></div>
+    <div class="s"><span class="n">第 2 步</span><div class="t">再问 AI</div><div class="d">用本章提示词模板提问，要求 AI 给可运行代码 + 逐行解释 + 易错点 + 适用版本。</div></div>
+    <div class="s"><span class="n">第 3 步</span><div class="t">亲手验证</div><div class="d">把 AI 产出粘贴进 Android Studio：<b>编译通过 → 输出正确 → 读懂每行 → 主动改坏它 → 看报错 → 修正</b>，才算完成。</div></div>
+  </div>
+
+  <h3 class="blk">3.4 AI 使用四条红线（素养目标落点）</h3>
+  <div class="box red">
+    <b>① 不代写：</b>作业必须自己先写，AI 只用于"卡住时求助"与"写完后优化"。<br>
+    <b>② 不泄密：</b>真实用户数据、企业接口地址、密钥配置<b>禁止</b>粘贴进任何在线 AI 工具；禁止把敏感信息写进源码。<br>
+    <b>③ 不盲信：</b>AI 会编造不存在的 API、混淆 Kotlin 版本特性（尤其把 1.x 写法混进 2.5.0 项目）；产出必须编译验证，以官方文档为准。<br>
+    <b>④ 不越界：</b>AI 生成代码必须标注来源与验证结论，作业提交时附 AI 使用记录表；禁止直接提交未读懂的 AI 代码。
+  </div>
+
+  <h3 class="blk">3.5 教材通用提示词模板（嵌入各章 AI 加油站）</h3>
+  <table>
+    <tbody><tr><th style="width:132px;">场景</th><th>提示词模板（可直接复制）</th></tr>
+    <tr><td>概念讲解</td><td>我是高职零基础学生，正在学 Kotlin 的【知识点】。请用生活类比解释它，再给一个不超过 10 行的可运行例子，并说明它和 Java 的对应写法有什么不同，最后列 3 个常见误用。</td></tr>
+    <tr><td>编译报错</td><td>我的环境是 Kotlin 2.5.0 + JDK 17 + Gradle 9.6.0，编译报错如下【粘贴完整 Build 输出】。请按「现象 → 根因 → 修改后的完整代码 → 避坑要点」四步回答，不要省略代码，并注明该写法适用的 Kotlin 版本。</td></tr>
+    <tr><td>代码解释</td><td>请逐行解释这段 Kotlin 代码，说明每个关键字的作用、数据流向和最终输出；再指出其中 2 处可以更地道（idiomatic）的写法。</td></tr>
+    <tr><td>代码评审</td><td>请评审这段 Kotlin 代码，重点检查：可空类型与 <code>!!</code> 的使用、作用域函数是否误用、集合 API 选择是否高效、是否存在过度复杂的表达式。每条给出修改前后对比。</td></tr>
+    <tr><td>生成测试</td><td>为这个函数用 JUnit 5 生成本地单元测试，覆盖正常值、边界值、异常分支，并说明每个用例想验证什么；不要使用 Android 框架依赖。</td></tr>
+    <tr><td>出题自测</td><td>针对【本章知识点】出 5 道单项选择题 + 2 道改错题，先只给题目，我答完你再给答案和解析。</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============ 四 ============ -->
+<section class="sec" id="s4">
+  <h2><span class="no">四</span>全书结构与学时分配</h2>
+  <p class="lead">4 个教学模块、10 章、61 个递进任务，单册一学期完成；全部聚焦 Kotlin 语言基础，不设 Android 应用开发章与综合实战章。</p>
+
+  <h3 class="blk">4.1 模块与章节总表（96 学时）</h3>
+  <table>
+    <tbody><tr><th style="width:142px;">模块</th><th style="width:320px;">章</th><th>能力递进主线</th><th style="width:58px;">学时</th><th style="width:58px;">任务</th></tr>
+    <tr><td rowspan="2">模块一<br>启航：环境与 AI 工具</td>
+      <td>第 1 章 走进 Kotlin 与 Android Studio 智能开发环境</td><td>会装环境、会建项目、会用 AI 问问题</td><td>8</td><td>7</td></tr>
+    <tr><td>第 2 章 Kotlin 基础语法与数据运算</td><td>变量、类型、运算符、字符串模板能写会用</td><td>10</td><td>6</td></tr>
+    <tr><td rowspan="3">模块二<br>程序逻辑与数据处理</td>
+      <td>第 3 章 程序流程控制</td><td>用分支与循环表达业务规则</td><td>10</td><td>6</td></tr>
+    <tr><td>第 4 章 数组、集合与字符串处理</td><td>批量数据处理与文本校验</td><td>10</td><td>7</td></tr>
+    <tr><td>第 5 章 函数与 Lambda 表达式</td><td>会抽象：把重复代码变成函数与高阶函数</td><td>10</td><td>6</td></tr>
+    <tr><td rowspan="4">模块三<br>面向对象与 Kotlin 特色</td>
+      <td>第 6 章 类与对象</td><td>会建模：把现实需求抽象成类</td><td>10</td><td>6</td></tr>
+    <tr><td>第 7 章 继承、接口与多态</td><td>会扩展：复用与灵活替换</td><td>10</td><td>6</td></tr>
+    <tr><td>第 8 章 Kotlin 特色机制：数据类、伴生对象与扩展</td><td>会写地道 Kotlin：告别样板代码</td><td>10</td><td>6</td></tr>
+    <tr><td>第 9 章 空安全与异常处理</td><td>会兜底：编译期挡住空指针，运行期不崩</td><td>10</td><td>6</td></tr>
+    <tr><td>模块四<br>Kotlin 进阶</td>
+      <td>第 10 章 泛型、集合进阶与协程入门</td><td>会封装通用组件；建立异步认知</td><td>8</td><td>5</td></tr>
+    <tr style="background:#f4f1fb;"><td colspan="3"><b>合计（单册 · 4 模块 · 10 章）</b></td><td><b>96</b></td><td><b>61</b></td></tr>
+  </tbody></table>
+  <div class="box blue"><b>理论 / 实训配比：</b>理论约 30 学时，实训约 66 学时（实训占比约 69%）。每章训题含"课堂实训 + 课后编程题 + AI 加油站"，不设跨章综合项目。</div>
+
+  <h3 class="blk">4.2 学时裁剪方案</h3>
+  <table>
+    <tbody><tr><th style="width:120px;">方案</th><th style="width:100px;">总学时</th><th>取舍说明</th></tr>
+    <tr><td><b>标准方案</b><br>（推荐）</td><td>96</td><td>全 10 章 61 任务，理论 30 + 实训 66</td></tr>
+    <tr><td>压缩方案</td><td>64</td><td>保留第 1–9 章，第 10 章整体转选学；第 5 章压缩 4 学时；适合非计算机专业限选课</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============ 五 ============ -->
+<section class="sec" id="s5">
+  <h2><span class="no">五</span>分章写作提纲（10 章）</h2>
+  <p class="lead">每章按 8 段式体例给出编写要点：学习目标 / 情境导入 / 知识储备 / 任务实施 / 课堂实训 / AI 加油站 / 本章小结 / 课后习题。点击章标题展开或收起。</p>
+
+  <div class="partbar a">模块一 · 启航：环境与 AI 工具（第 1–2 章 · 18 学时）</div>
+
+  <details open><summary>第 1 章 走进 Kotlin 与 Android Studio 智能开发环境 <span class="chip">8 学时</span><span class="chip b">任务 7 个</span><span class="chip p">AI 工具第一课</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学习目标</b>（知识）说出 Kotlin 的语言特点与适用场景；说明 Kotlin / JVM / Android Studio 的关系；说出 Kotlin/JVM 工程的基本结构；说出 Qoder CN 与 DeepSeek 的定位差异。<br>
+      （能力）能独立安装配置 Android Studio 与 Kotlin 插件，创建并运行第一个 Kotlin/JVM 控制台项目；能用 Qoder CN 解释代码、用 DeepSeek 解析编译错误；能用 Git 管理项目。<br>
+      （素养）规范安装与目录管理意识；建立"先自查再求助 AI"的独立解题习惯；明确 AI 使用诚信底线；养成"改完即提交"的版本管理纪律。</p>
+    <p class="cm"><b>情境导入</b>软件技术专业新生加入学长工作室，接到第一份需求：为"青蓝社团"做一个能在电脑上运行的活动信息小程序，输出社团名称、活动时间和成员人数，并把代码纳入版本管理以便后续迭代。</p>
+    <p class="cm"><b>知识储备</b>Kotlin 语言特点与 2.5.0 版本；Kotlin / JVM / Android Studio 三者关系；Android Studio 安装与 Kotlin 插件；Gradle 9.6.0 与 <code>build.gradle.kts</code>；Kotlin/JVM 工程结构（<code>settings.gradle.kts</code>、<code>src/main/kotlin</code>、<code>src/test/kotlin</code>）；<code>fun main()</code> 入口；Git 核心概念；Qoder CN 插件安装与 DeepSeek 打开方式。</p>
+    <p class="cm"><b>任务实施</b></p>
+    <table>
+      <tbody><tr><th style="width:58px;">任务</th><th>任务名称</th><th>产出与重点讲解</th><th style="width:148px;">AI 辅助点</th></tr>
+      <tr><td>1-1</td><td>安装 Android Studio 与 Kotlin 插件</td><td>版本选择（Rabbit 2）；Kotlin 2.5.0 插件；JDK 17 配置；<b>磁盘空间与 JDK 匹配两大坑</b></td><td>DeepSeek 生成环境自检清单</td></tr>
+      <tr><td>1-2</td><td>创建第一个 Kotlin/JVM 项目</td><td>Gradle 项目创建；<code>build.gradle.kts</code> 中 Kotlin 版本声明；Gradle Sync；<b>与 Android 工程的区别</b></td><td>Qoder CN 解释 Gradle 配置每个关键字</td></tr>
+      <tr><td>1-3</td><td>输出社团信息卡</td><td><code>fun main()</code>；<code>println</code>；字符串模板 <code>${}</code>；中文字符编码</td><td>Qoder CN 生成格式化输出示例并逐条验证</td></tr>
+      <tr><td>1-4</td><td>AI 工具第一课：Qoder CN 生成并读懂代码</td><td>插件安装与登录；选中→解释→加注释；<b>AI 代码体检五常见病</b>；识别 AI 生成的过时写法</td><td>Qoder CN 代码解释 + 注释生成 + 代码评审</td></tr>
+      <tr><td>1-5</td><td>AI 工具第一课：DeepSeek 解析第一个编译错误</td><td>故意写错语法 / 漏导包；<b>编译错误与运行时异常的差异</b>；报错四步法；Build 输出怎么贴</td><td>DeepSeek 四步法解析编译错误</td></tr>
+      <tr><td>1-6</td><td>建立个人"收错本"</td><td>把报错原文、原因、修复步骤记录成表；形成可复用习惯</td><td>DeepSeek 补充同类变体场景</td></tr>
+      <tr><td>1-7</td><td>用 Git 管理你的代码</td><td>配置提交身份；IDE 中 Enable Version Control；<code>.gitignore</code> 该忽略 <code>.gradle/</code>、<code>build/</code>、<code>local.properties</code>；改坏后的回退演练</td><td>DeepSeek 生成 .gitignore + 解析 Git 报错</td></tr>
+    </tbody></table>
+    <p class="cm"><b>课堂实训</b>制作"个人名片"控制台程序：用 <code>println</code> 输出姓名、学号、专业、座右铭，要求中文不乱码、排版整齐、含注释，并附一张运行输出截图。</p>
+    <p class="cm"><b>AI 加油站</b>让 DeepSeek 用"工具箱"类比讲清 Kotlin、JVM、Gradle、Android Studio 的关系，再让它输出一张对比表；用 Qoder CN 给名片代码加 KDoc 注释并解释每行含义；<b>人工验证要点</b>：项目必须 Sync 成功并跑出输出，注释必须自己读懂。</p>
+    <p class="cm"><b>本章小结</b>开发五步法（写 → 编译 → 运行 → 看输出 → 纠错）知识地图；高频问题（Kotlin 插件未装、Gradle Sync 失败、JDK 版本不匹配、包名不合法）。</p>
+    <p class="cm"><b>课后习题 + 拓展任务</b>基础：环境概念判断 + 给程序加注释；提升：修改名片输出排版；拓展：用 AI 生成"自我介绍卡片"程序，逐行说明作用并交同伴互评，附 AI 使用记录表。</p>
+  </div>
+  </details>
+
+  <details><summary>第 2 章 Kotlin 基础语法与数据运算 <span class="chip">10 学时</span><span class="chip b">任务 6 个</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学习目标</b>（知识）说出 <code>val</code> 与 <code>var</code> 的区别；列举 Kotlin 基本数据类型与类型转换函数；说明字符串模板与 <code>${}</code> 的用法。<br>
+      （能力）能编写带输入的数值计算程序；能用 <code>BigDecimal</code> 处理金额精度；能按 Kotlin 命名规范组织代码。<br>
+      （素养）严谨的数据类型意识（避免精度与溢出事故）；规范编码习惯。</p>
+    <p class="cm"><b>情境导入</b>校园超市收银系统改造：原 Excel 手工算价经常算错折扣与找零，需要一个能自动计算商品总价、折扣与应收金额的控制台程序。</p>
+    <p class="cm"><b>知识储备</b><code>val</code> / <code>var</code> 与类型推断；数字、布尔、字符、字符串类型；<code>toInt()</code> / <code>toDouble()</code> 等显式转换；算术、赋值、比较、逻辑运算符；字符串模板 <code>"$name 共 $count 件"</code> 与 <code>${expr}</code>；<code>readln()</code> 输入；<code>BigDecimal</code> 引入；注释与命名规范。</p>
+    <p class="cm"><b>任务实施</b></p>
+    <table>
+      <tbody><tr><th style="width:58px;">任务</th><th>任务名称</th><th>产出与重点讲解</th><th style="width:148px;">AI 辅助点</th></tr>
+      <tr><td>2-1</td><td>变量、常量与类型推断</td><td><code>val</code> 优先原则；类型推断；显式类型声明场景</td><td>Qoder CN 生成类型推断对照示例</td></tr>
+      <tr><td>2-2</td><td>类型转换与精度演练</td><td>Kotlin <b>无隐式数字转换</b>；<code>toInt</code> 截断；浮点精度反例</td><td>DeepSeek 出 5 道转换判断题</td></tr>
+      <tr><td>2-3</td><td>运算符与字符串模板</td><td>运算符优先级；<code>$</code> 插值与 <code>${}</code> 表达式；模板中调用方法</td><td>Qoder CN 解释模板生成代码</td></tr>
+      <tr><td>2-4</td><td>控制台人机交互收银</td><td><code>readln()</code> 读取与空值处理；输入校验初识</td><td>DeepSeek 讲解输入校验写法</td></tr>
+      <tr><td>2-5</td><td>购物小票与 BigDecimal</td><td>金额精度控制；<code>setScale</code> 与舍入模式；小票排版</td><td>Qoder CN 评审金额计算精度隐患</td></tr>
+      <tr><td>2-6</td><td>命名与注释规范自查</td><td>camelCase 命名；KDoc 注释；对照规范逐条检查</td><td>Qoder CN 按规范评审命名与注释</td></tr>
+    </tbody></table>
+    <p class="cm"><b>课堂实训</b>编写"BMI 健康指数计算器"：输入身高体重，输出 BMI 数值与保留 2 位小数的结果，并给出健康等级提示。</p>
+    <p class="cm"><b>AI 加油站</b>用 DeepSeek 追问"为什么 0.1+0.2 不等于 0.3，收银系统怎么避免这个坑"，把回答整理进实训报告；再用 Qoder CN 把手算折扣的代码改成带精度控制的版本，<b>人工验证</b>：必须用 3 组金额数据核对结果。</p>
+    <p class="cm"><b>本章小结</b>类型速查表 + 运算符优先级口诀；高频错误（数字不能直接赋给不同类型、整数除法丢精度、字符串模板中 <code>$</code> 转义）。</p>
+    <p class="cm"><b>课后习题 + 拓展任务</b>基础：选择 + 程序填空；提升：编写"零钱兑换器"；拓展：设计"奶茶店点单计价"程序，用 AI 生成需求清单后自己实现，对比 AI 版本与自己版本的差异。</p>
+  </div>
+  </details>
+
+  <div class="partbar a">模块二 · 程序逻辑与数据处理（第 3–5 章 · 30 学时）</div>
+
+  <details><summary>第 3 章 程序流程控制 <span class="chip">10 学时</span><span class="chip b">任务 6 个</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学习目标</b>（知识）说明 <code>if</code> 表达式、<code>when</code>、<code>for</code>、<code>while</code> 的语法与适用场景；理解区间 <code>1..10</code> 与 <code>step</code>。<br>
+      （能力）能用分支表达业务规则、用循环处理批量数据；能实现菜单式交互；能用断点观察循环变量变化。<br>
+      （素养）逻辑严谨性（边界值意识）；耐心排查问题的职业态度。</p>
+    <p class="cm"><b>情境导入</b>学校评定奖学金需按成绩自动判定等级（优秀 / 良好 / 及格 / 不及格），并支持连续输入学号查询直到输入 0 退出。原手工判定效率低且易错。</p>
+    <p class="cm"><b>知识储备</b><code>if / else</code> 作为表达式；<code>when</code> 语句与表达式（区间、多值、无参数形式）；<code>for</code> 与区间、<code>until</code>、<code>step</code>、<code>downTo</code>；<code>while / do-while</code>；<code>break / continue</code> 与标签；<code>random()</code> 随机数。</p>
+    <p class="cm"><b>任务实施</b></p>
+    <table>
+      <tbody><tr><th style="width:58px;">任务</th><th>任务名称</th><th>产出与重点讲解</th><th style="width:148px;">AI 辅助点</th></tr>
+      <tr><td>3-1</td><td>成绩等级判定器</td><td><code>when</code> 区间匹配；边界值处理（90 分算哪档）；<b>Kotlin 的 when 不会贯穿</b></td><td>Qoder CN 把 if 链重构为 when</td></tr>
+      <tr><td>3-2</td><td>累加与乘法口诀表</td><td><code>for</code> 与区间三要素；<code>step</code>；循环变量作用域</td><td>DeepSeek 解释"差一错误"</td></tr>
+      <tr><td>3-3</td><td>素数判断与图案打印</td><td>嵌套循环；<code>break / continue</code>；标签跳转</td><td>Qoder CN 优化循环次数</td></tr>
+      <tr><td>3-4</td><td>连续查询菜单程序</td><td><code>do-while</code> + <code>when</code> 组合；输入容错；退出机制</td><td>DeepSeek 检查死循环风险</td></tr>
+      <tr><td>3-5</td><td>用调试器看懂循环</td><td>条件断点观察变量；单步执行；定位逻辑错误</td><td>Qoder CN 评审循环边界条件</td></tr>
+      <tr><td>3-6</td><td>随机数与游戏逻辑</td><td><code>random()</code> 生成区间数；状态判断；循环 + 计数统计</td><td>Qoder CN 生成随机数工具函数</td></tr>
+    </tbody></table>
+    <p class="cm"><b>课堂实训</b>编写"猜数字游戏"：程序随机生成 1–100 的数，用户循环猜测并提示偏大 / 偏小，统计猜中次数。</p>
+    <p class="cm"><b>AI 加油站</b>用 DeepSeek 出 3 道"循环执行结果预测"题并核对答案；用 Qoder CN 为猜数字游戏增加"最多猜 7 次"规则与失败提示，<b>人工验证</b>：必须跑通最多次数与恰好命中的两条分支。</p>
+    <p class="cm"><b>本章小结</b>三大结构知识地图；高频错误（死循环、差一错误、<code>until</code> 不含终点、循环内重复创建对象）。</p>
+    <p class="cm"><b>课后习题 + 拓展任务</b>基础：语法判断 + 程序填空；提升：打印菱形、统计素数个数；拓展：开发"班级点名与随机分组"小程序，用 AI 补充随机算法思路。</p>
+  </div>
+  </details>
+
+  <details><summary>第 4 章 数组、集合与字符串处理 <span class="chip">10 学时</span><span class="chip b">任务 7 个</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学习目标</b>（知识）说明 <code>Array</code> 与 <code>List</code> 的差异；列举 <code>List / Set / Map</code> 的只读与可变版本；说出 <code>Regex</code> 基本语法。<br>
+      （能力）能用集合批量存储与统计数据；能用字符串 API 与正则校验表单数据；能根据需求选择集合类型。<br>
+      （素养）数据安全意识（输入校验）；细致严谨的测试习惯。</p>
+    <p class="cm"><b>情境导入</b>班主任需要工具自动统计全班 30 人考试成绩（最高分、最低分、平均分、及格率、排名），并能校验录入手机号格式是否正确。</p>
+    <p class="cm"><b>知识储备</b><code>Array</code> 与下标；<code>listOf / mutableListOf</code>、<code>setOf / mutableSetOf</code>、<code>mapOf / mutableMapOf</code>；遍历 <code>for-in</code> / <code>forEach</code> / <code>indices</code>；<code>sortedBy</code>、<code>groupBy</code>；String 常用 API（<code>substring</code>、<code>split</code>、<code>trim</code>、<code>replace</code>）；<code>Regex</code> 与 <code>matches</code>。</p>
+    <p class="cm"><b>任务实施</b></p>
+    <table>
+      <tbody><tr><th style="width:58px;">任务</th><th>任务名称</th><th>产出与重点讲解</th><th style="width:148px;">AI 辅助点</th></tr>
+      <tr><td>4-1</td><td>成绩录入与统计</td><td><code>Array</code> 声明与遍历；最值 / 平均 / 及格率算法；下标越界演练</td><td>Qoder CN 生成数组常用操作示例</td></tr>
+      <tr><td>4-2</td><td>List 与 MutableList 对比</td><td>只读集合与可变集合；增删改查；选型原则</td><td>DeepSeek 解释"只读集合不是不可变集合"</td></tr>
+      <tr><td>4-3</td><td>Map 按班级分组统计</td><td>键值对操作；<code>getValue</code> 与 <code>[]</code>；空值处理</td><td>Qoder CN 生成 Map 遍历模板</td></tr>
+      <tr><td>4-4</td><td>Set 去重与成绩名单</td><td>去重机制；对象去重失败复现；<code>distinctBy</code></td><td>DeepSeek 讲对象去重条件</td></tr>
+      <tr><td>4-5</td><td>字符串 API 综合运用</td><td>切分、替换、截取；链式调用；格式化输出</td><td>Qoder CN 生成字符串处理示例</td></tr>
+      <tr><td>4-6</td><td>手机号与身份证格式校验</td><td><code>Regex</code> 量词与分组；匹配与提取；校验失败提示</td><td>DeepSeek 解释正则每个元字符</td></tr>
+      <tr><td>4-7</td><td>成绩排行榜与词频统计</td><td><code>sortedByDescending</code>、<code>groupBy</code>；排行榜并列处理</td><td>Qoder CN 评审统计逻辑</td></tr>
+    </tbody></table>
+    <p class="cm"><b>课堂实训</b>开发"通讯录（集合版）"：支持录入、显示、按姓名查询三个功能，非法数据要有提示。</p>
+    <p class="cm"><b>AI 加油站</b>用 DeepSeek 解释"下标越界"报错的排查路径；用 Qoder CN 为正则加注释并生成 5 组测试数据，逐一验证，<b>人工验证</b>：合法与非法手机号各至少 3 组。</p>
+    <p class="cm"><b>本章小结</b>集合体系知识地图（只读 / 可变 × List / Set / Map）；高频错误（下标从 0 开始、<code>size</code> 是属性、混淆 <code>listOf</code> 与 <code>mutableListOf</code>）。</p>
+    <p class="cm"><b>课后习题 + 拓展任务</b>基础：集合遍历改错 + 字符串 API 填空；提升：统计不及格名单并输出；拓展：实现"密码强度检测器"（长度 + 字母 + 数字 + 特殊字符），让 AI 生成测试用例后你来验证。</p>
+  </div>
+  </details>
+
+  <details><summary>第 5 章 函数与 Lambda 表达式 <span class="chip">10 学时</span><span class="chip b">任务 6 个</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学习目标</b>（知识）说明函数定义、默认参数、命名参数与单表达式函数；解释 Lambda 与高阶函数的关系；列举常用作用域函数差异。<br>
+      （能力）能把重复代码抽象为函数；能用 <code>map / filter / fold</code> 处理集合；能正确选用 <code>let / run / apply / also</code>。<br>
+      （素养）代码复用与简洁性追求；避免过度"炫技"式写法。</p>
+    <p class="cm"><b>情境导入</b>成绩统计程序里"求平均、找最高、筛出及格名单"三段代码反复出现在多个功能中，技术负责人要求抽成函数，并用更简洁的集合处理方式重写。</p>
+    <p class="cm"><b>知识储备</b><code>fun</code> 定义；参数、返回值与 <code>Unit</code>；默认参数与命名参数；单表达式函数；局部函数；<code>vararg</code>；Lambda 语法与 <code>it</code>；函数类型 <code>(Int) -&gt; Boolean</code>；高阶函数；<code>map / filter / fold / forEach</code>；作用域函数 <code>let / run / apply / also / with</code> 对照表。</p>
+    <p class="cm"><b>任务实施</b></p>
+    <table>
+      <tbody><tr><th style="width:58px;">任务</th><th>任务名称</th><th>产出与重点讲解</th><th style="width:148px;">AI 辅助点</th></tr>
+      <tr><td>5-1</td><td>定义与调用函数</td><td>函数结构；返回值推断；<code>Unit</code> 省略规则</td><td>Qoder CN 生成函数骨架与 KDoc</td></tr>
+      <tr><td>5-2</td><td>默认参数与命名参数</td><td>减少重载；默认参数与命名参数组合调用</td><td>DeepSeek 对比 Kotlin 与 Java 重载写法</td></tr>
+      <tr><td>5-3</td><td>Lambda 化简过程</td><td>从完整 lambda 到 <code>it</code> 省略；尾随 Lambda 语法</td><td>Qoder CN 逐步重构并解释每一步</td></tr>
+      <tr><td>5-4</td><td>集合高阶函数统计</td><td><code>map / filter / fold</code> 组合；链式调用可读性</td><td>DeepSeek 出 3 道"输出结果预测"题</td></tr>
+      <tr><td>5-5</td><td>函数作为参数</td><td>函数类型声明；自定义高阶函数；回调场景</td><td>Qoder CN 评审高阶函数可理解性</td></tr>
+      <tr><td>5-6</td><td>作用域函数对比</td><td><code>let / apply / also / run</code> 返回值差异；<code>this</code> 与 <code>it</code>；误用演练</td><td>Qoder CN 生成对照速查表</td></tr>
+    </tbody></table>
+    <p class="cm"><b>课堂实训</b>编写"成绩报表生成器"：输入一组成绩，用高阶函数输出平均分、最高分、及格名单与排名，要求至少使用 3 个集合高阶函数。</p>
+    <p class="cm"><b>AI 加油站</b>用 DeepSeek 讲清"Lambda 与匿名函数的区别、什么时候不该用 Lambda"；用 Qoder CN 重构第 4 章的统计代码，<b>人工验证</b>：重构前后输出必须逐项一致，且自己能解释每个 <code>it</code> 指什么。</p>
+    <p class="cm"><b>本章小结</b>函数式处理知识地图；高频错误（<code>apply</code> 返回接收者却当结果用、<code>it</code> 嵌套遮蔽、Lambda 内 <code>return</code> 语义、过度链式导致难读）。</p>
+    <p class="cm"><b>课后习题 + 拓展任务</b>基础：函数语法判断 + Lambda 填空；提升：用高阶函数重写词频统计；拓展：设计"购物车结算"函数库，让 AI 评审 API 是否易用，并写 5 个本地测试验证。</p>
+  </div>
+  </details>
+
+  <div class="partbar a">模块三 · 面向对象与 Kotlin 特色（第 6–9 章 · 40 学时）</div>
+
+  <details><summary>第 6 章 类与对象 <span class="chip">10 学时</span><span class="chip b">任务 6 个</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学习目标</b>（知识）说明类与对象的关系；说出主构造函数、<code>init</code> 块与属性的执行顺序；列举可见性修饰符的作用范围。<br>
+      （能力）能从需求抽象出类并定义属性方法；能用自定义 setter 保证数据合法；能用 <code>object</code> 设计单例工具。<br>
+      （素养）抽象建模思维；命名与封装规范意识。</p>
+    <p class="cm"><b>情境导入</b>上一章通讯录用集合存姓名，只能存一个字段。系统升级要求：以"联系人"为单位管理信息，一个对象包含姓名、电话、班级、邮箱，并保证电话格式合法。</p>
+    <p class="cm"><b>知识储备</b><code>class</code> 与主构造函数；<code>init</code> 初始化块；属性 <code>get / set</code> 与 backing field；次构造函数；可见性 <code>public / private / protected / internal</code>；<code>object</code> 单例；类与对象内存示意。</p>
+    <p class="cm"><b>任务实施</b></p>
+    <table>
+      <tbody><tr><th style="width:58px;">任务</th><th>任务名称</th><th>产出与重点讲解</th><th style="width:148px;">AI 辅助点</th></tr>
+      <tr><td>6-1</td><td>定义 Student 类并创建对象</td><td>主构造函数；属性声明；对象创建方式（<b>没有 new 关键字</b>）</td><td>Qoder CN 生成类骨架与 KDoc</td></tr>
+      <tr><td>6-2</td><td>主构造与 init 块</td><td>执行顺序；构造参数属性化 <code>val name: String</code>；默认值</td><td>DeepSeek 对比 Java 构造器写法</td></tr>
+      <tr><td>6-3</td><td>属性校验与自定义 setter</td><td><code>field</code> 关键字；非法值拦截；校验失败提示</td><td>Qoder CN 评审校验完整性</td></tr>
+      <tr><td>6-4</td><td>对象集合管理</td><td><code>mutableListOf&lt;Student&gt;</code> 增删改查；业务分层雏形</td><td>Qoder CN 评审代码结构</td></tr>
+      <tr><td>6-5</td><td><code>object</code> 单例工具类</td><td>单例定义与调用；与 Java 静态工具对比；状态共享风险</td><td>DeepSeek 讲单例适用场景</td></tr>
+      <tr><td>6-6</td><td>可见性自查</td><td><code>internal</code> 模块内可见；封装裂缝排查；最小权限原则</td><td>Qoder CN 评审可见性设置</td></tr>
+    </tbody></table>
+    <p class="cm"><b>课堂实训</b>设计 <code>Book</code> 类（书名、作者、价格、库存）与 <code>Cart</code> 类，实现加入购物车与计算总价的简易功能。</p>
+    <p class="cm"><b>AI 加油站</b>把需求文字发给 DeepSeek，让它输出"该设计哪些类、每个类有哪些属性方法"，再与自己的设计对比，记录差异原因；用 Qoder CN 为 6-4 项目补 KDoc，<b>人工验证</b>：必须能用 3 组数据跑通增删改查。</p>
+    <p class="cm"><b>本章小结</b>面向对象建模知识地图；高频错误（<code>init</code> 中访问未初始化属性、误写 Java 的 getter/setter 命名、<code>object</code> 中滥用可变状态）。</p>
+    <p class="cm"><b>课后习题 + 拓展任务</b>基础：类设计合理性判断 + 属性补全；提升：实现"图书管理"类设计与测试；拓展：用 AI 生成需求描述，你负责抽象成类图（文字版）并实现，最后互评。</p>
+  </div>
+  </details>
+
+  <details><summary>第 7 章 继承、接口与多态 <span class="chip">10 学时</span><span class="chip b">任务 6 个</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学习目标</b>（知识）说明 <code>open</code> 与重写规则；解释多态的三个必要条件；区分抽象类与接口的适用场景。<br>
+      （能力）能设计继承层次并正确重写方法；能用接口实现灵活替换；能用 <code>is / as?</code> 做安全类型转换。<br>
+      （素养）代码复用与扩展意识；面向接口编程的工程思维。</p>
+    <p class="cm"><b>情境导入</b>学校人事系统要管理"学生"和"教师"两类人员，有共同信息（编号、姓名）也有各自特性（学生有专业、教师有职称）。用两个互不相关的类会造成大量重复代码且难以统一处理。</p>
+    <p class="cm"><b>知识储备</b><code>open</code> / <code>override</code> / <code>super</code>；Kotlin 类与方法<b>默认 final</b>；<code>abstract</code> 类；<code>interface</code> 默认实现；<code>is / as / as?</code> 与智能转换；多态与动态绑定；<code>Any</code> 根类型。</p>
+    <p class="cm"><b>任务实施</b></p>
+    <table>
+      <tbody><tr><th style="width:58px;">任务</th><th>任务名称</th><th>产出与重点讲解</th><th style="width:148px;">AI 辅助点</th></tr>
+      <tr><td>7-1</td><td><code>open</code> 与重写</td><td>Kotlin 默认不可继承；<code>override</code> 强制标注；重写规则</td><td>Qoder CN 生成类图文字说明</td></tr>
+      <tr><td>7-2</td><td>人员继承体系</td><td>父类 Person → 子类 Student / Teacher；<code>super</code> 调用</td><td>DeepSeek 出"输出结果预测"题</td></tr>
+      <tr><td>7-3</td><td>图形面积计算（抽象类）</td><td>抽象方法定义；子类实现；抽象类不可实例化验证</td><td>Qoder CN 评审重写规范</td></tr>
+      <tr><td>7-4</td><td>支付接口设计</td><td>接口定义与多实现；面向接口编程；接口 / 抽象类选型对比</td><td>DeepSeek 结合校园卡场景讲选型</td></tr>
+      <tr><td>7-5</td><td>类型判断与安全转换</td><td><code>is</code> 智能转换；<code>as?</code> 避免 ClassCastException</td><td>Qoder CN 找强转风险点</td></tr>
+      <tr><td>7-6</td><td>多态统一处理</td><td>父类集合容纳子类对象；动态绑定；统一输出明细</td><td>DeepSeek 解释动态绑定过程</td></tr>
+    </tbody></table>
+    <p class="cm"><b>课堂实训</b>设计"校园卡消费体系"：接口定义消费行为，子类实现食堂消费、超市消费、图书罚款，统一输出消费明细。</p>
+    <p class="cm"><b>AI 加油站</b>用 DeepSeek 提问"Kotlin 里什么时候该用接口、什么时候该用抽象类，用校园卡例子讲"；用 Qoder CN 为自己的继承体系补排序与统计代码，<b>人工验证</b>：必须跑通至少 3 种子类的统一处理。</p>
+    <p class="cm"><b>本章小结</b>OOP 三大特征知识地图；高频错误（忘记写 <code>open</code> 导致无法重写、重写签名不一致、<code>as</code> 强转崩溃、把 Kotlin 当 Java 写）。</p>
+    <p class="cm"><b>课后习题 + 拓展任务</b>基础：多态输出预测 + 改错；提升：设计"动物叫声"多态程序；拓展：为校园卡体系加入"优惠策略"接口，用 AI 生成策略类骨架，你实现并写测试验证。</p>
+  </div>
+  </details>
+
+  <details><summary>第 8 章 Kotlin 特色机制：数据类、伴生对象与扩展 <span class="chip">10 学时</span><span class="chip b">任务 6 个</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学习目标</b>（知识）说明 <code>data class</code> 自动生成的方法；解释伴生对象与扩展函数的作用；说出扩展"不会真正修改类"的本质。<br>
+      （能力）能用数据类消除样板代码；能用 <code>copy</code> 与解构声明简化对象操作；能用扩展函数为现有类增加领域能力。<br>
+      （素养）写好地道 Kotlin 的审美意识；避免为"炫技"滥用扩展。</p>
+    <p class="cm"><b>情境导入</b>项目里每个实体类都要手写 <code>toString</code>、<code>equals</code>、getter/setter、copy 方法，一个实体 40 行样板代码。技术负责人要求：用 Kotlin 特性把实体压缩到 2 行，并给常用类补上项目专属的便捷方法。</p>
+    <p class="cm"><b>知识储备</b><code>data class</code> 自动生成 <code>toString / equals / hashCode / copy / componentN</code>；数据类限制；<code>copy</code> 与命名参数；解构声明；<code>companion object</code> 与工厂方法；<code>const val</code>；扩展函数与扩展属性；扩展的静态分发本质；标准库扩展示例。</p>
+    <p class="cm"><b>任务实施</b></p>
+    <table>
+      <tbody><tr><th style="width:58px;">任务</th><th>任务名称</th><th>产出与重点讲解</th><th style="width:148px;">AI 辅助点</th></tr>
+      <tr><td>8-1</td><td>数据类与 <code>copy</code></td><td>一行定义实体；<code>copy</code> 局部修改；不可变更新思路</td><td>Qoder CN 把 Java 实体改造为数据类</td></tr>
+      <tr><td>8-2</td><td>解构声明</td><td><code>val (a, b) = pair</code>；<code>componentN</code> 来源；遍历 Map 的应用</td><td>DeepSeek 解释解构与 Java 的区别</td></tr>
+      <tr><td>8-3</td><td>伴生对象与工厂方法</td><td><code>companion object</code>；模拟静态成员；命名常量管理</td><td>Qoder CN 生成工厂方法模板</td></tr>
+      <tr><td>8-4</td><td>扩展函数</td><td>为 <code>String</code> 增加 <code>isPhone()</code>；扩展不能访问私有成员</td><td>DeepSeek 讲扩展与继承的本质差异</td></tr>
+      <tr><td>8-5</td><td>扩展属性</td><td>只读扩展属性；无 backing field 的原因；适用场景</td><td>Qoder CN 评审扩展命名</td></tr>
+      <tr><td>8-6</td><td>单例常量与工具管理</td><td><code>const val</code> 约束；<code>object</code> + 扩展组合；项目常量规范</td><td>Qoder CN 评审常量组织方式</td></tr>
+    </tbody></table>
+    <p class="cm"><b>课堂实训</b>用数据类 + 扩展重构第 6 章通讯录：实体压缩到 2 行，新增"按姓名模糊查找"扩展函数，并输出重构前后代码行数对比。</p>
+    <p class="cm"><b>AI 加油站</b>用 DeepSeek 提问"Kotlin 扩展函数和 Java 工具类有什么区别？为什么扩展不能真正修改类？"，再让它出 3 道扩展调用判断题；用 Qoder CN 找出项目中可用扩展简化的地方，<b>人工验证</b>：扩展调用必须编译通过且自己能讲清接收者是谁。</p>
+    <p class="cm"><b>本章小结</b>Kotlin 特色机制知识地图；高频错误（数据类无主构造参数、扩展与成员函数同名被成员覆盖、误以为扩展增加了类字段）。</p>
+    <p class="cm"><b>课后习题 + 拓展任务</b>基础：数据类语法判断 + 扩展填空；提升：为 <code>Int</code> 增加 <code>isEven()</code> 与 <code>formatScore()</code> 扩展；拓展：设计"通用 API 响应"数据类与扩展，让 AI 评审是否够地道，附对比说明。</p>
+  </div>
+  </details>
+
+  <details><summary>第 9 章 空安全与异常处理 <span class="chip">10 学时</span><span class="chip b">任务 6 个</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学习目标</b>（知识）说出可空类型与非空类型的区别；解释 <code>?. / ?: / !! / let</code> 的语义；说明 <code>runCatching</code> 的作用。<br>
+      （能力）能用编译期机制消除空指针风险；能为业务规则编写自定义异常；能给出友好的错误提示。<br>
+      （素养）程序健壮性意识（不崩、有提示、有日志）；面对报错按流程排查的职业心态。</p>
+    <p class="cm"><b>情境导入</b>收银程序上线试用后，用户输入空内容或字母金额直接崩溃退出，并弹出一大串英文报错。用户要求：程序不能崩，要给出中文提示，且从编译期就挡住大部分空值问题。</p>
+    <p class="cm"><b>知识储备</b>可空类型 <code>T?</code>；安全调用 <code>?.</code>；Elvis 运算符 <code>?:</code>；非空断言 <code>!!</code> 的代价；<code>let</code> 配合空检查；<code>as?</code>；异常体系 <code>Throwable / Exception</code>；<code>try / catch / finally</code>；<code>throw</code>；自定义异常；<code>runCatching</code>；<code>Nothing</code> 类型。</p>
+    <p class="cm"><b>任务实施</b></p>
+    <table>
+      <tbody><tr><th style="width:58px;">任务</th><th>任务名称</th><th>产出与重点讲解</th><th style="width:148px;">AI 辅助点</th></tr>
+      <tr><td>9-1</td><td>可空类型与编译期保护</td><td><code>String?</code> 与 <code>String</code>；编译器报错演练；平台类型预告</td><td>DeepSeek 讲 Kotlin 如何消灭 NPE</td></tr>
+      <tr><td>9-2</td><td>Elvis 运算符兜底</td><td><code>?:</code> 默认值；<code>return</code> / <code>throw</code> 组合；链式兜底</td><td>Qoder CN 生成兜底写法示例</td></tr>
+      <tr><td>9-3</td><td><code>!!</code> 的代价</td><td>故意触发 KotlinNullPointerException；何时才可谨慎使用</td><td>Qoder CN 扫描项目中的 <code>!!</code></td></tr>
+      <tr><td>9-4</td><td>安全调用链与 <code>let</code></td><td><code>a?.b?.c</code>；<code>?.let {}</code>；空对象跳过逻辑</td><td>DeepSeek 出安全调用链改写题</td></tr>
+      <tr><td>9-5</td><td>自定义业务异常</td><td>异常类设计；余额不足场景抛出与捕获；异常信息友好化</td><td>Qoder CN 生成异常类模板</td></tr>
+      <tr><td>9-6</td><td><code>runCatching</code> 与统一提示</td><td>成功 / 失败分支；<code>getOrElse</code>；异常反模式清单（吞异常、catch 过宽）</td><td>DeepSeek 四步法解析崩溃堆栈</td></tr>
+    </tbody></table>
+    <p class="cm"><b>课堂实训</b>为前几章项目补齐空安全与异常处理，要求任何非法输入或空值都不能导致程序退出，并给出中文提示，<code>!!</code> 使用数为 0。</p>
+    <p class="cm"><b>AI 加油站</b>故意写一段会抛异常的代码，把完整堆栈贴给 DeepSeek，要求它输出"现象 → 根因 → 修复代码 → 避坑要点"四段式回答，并核对答案是否正确；用 Qoder CN 扫描全项目的 <code>!!</code> 并逐一给出替代方案。</p>
+    <p class="cm"><b>本章小结</b>空安全知识地图；高频错误（滥用 <code>!!</code>、<code>?:</code> 右侧类型不匹配、catch 后不处理、吞异常）。</p>
+    <p class="cm"><b>课后习题 + 拓展任务</b>基础：空安全语法判断 + 改错；提升：为通讯录加完整容错；拓展：让 AI 生成 10 个常见 Kotlin 异常场景，逐个分析原因并整理成"报错速查表"。</p>
+  </div>
+  </details>
+
+  <div class="partbar b">模块四 · Kotlin 进阶（第 10 章 · 8 学时）</div>
+
+  <details><summary>第 10 章 泛型、集合进阶与协程入门 <span class="chip">8 学时</span><span class="chip b">任务 5 个</span><span class="chip t">选学/拓展</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学习目标</b>（知识）说明泛型函数与泛型类；解释 <code>out / in</code> 型变的含义；说出 <code>Sequence</code> 与 <code>List</code> 的差异；描述协程与线程的区别。<br>
+      （能力）能封装通用返回组件；能用 <code>flatMap / groupBy / fold</code> 加工数据；能编写简单的挂起函数。<br>
+      （素养）类型安全意识；组件化与复用思维；对异步编程建立正确初识。</p>
+    <p class="cm"><b>情境导入</b>项目里每个功能模块都要返回"结果 + 状态码 + 提示信息"，重复写三套几乎一样的返回类；大数据量统计还出现明显卡顿。技术负责人要求：用泛型抽一个通用返回类，并用惰性序列优化统计，同时了解不阻塞线程的执行方式。</p>
+    <p class="cm"><b>知识储备</b>泛型函数与泛型类；类型约束；<code>out</code>（协变）/ <code>in</code>（逆变）；星号投影 <code>*</code>；<code>map / flatMap / groupBy / fold</code>；<code>Sequence</code> 惰性求值；协程依赖引入；<code>runBlocking / launch / suspend / delay</code>；阻塞与挂起对比。</p>
+    <p class="cm"><b>任务实施</b></p>
+    <table>
+      <tbody><tr><th style="width:58px;">任务</th><th>任务名称</th><th>产出与重点讲解</th><th style="width:148px;">AI 辅助点</th></tr>
+      <tr><td>10-1</td><td>泛型函数与通用结果封装</td><td>类型参数声明；<code>Result&lt;T&gt;</code> 式封装；类型安全验证</td><td>Qoder CN 生成泛型类骨架</td></tr>
+      <tr><td>10-2</td><td><code>out</code> 与 <code>in</code> 型变</td><td>生产者用 out、消费者用 in；常见型变错误复现</td><td>DeepSeek 用校园例子讲 PECS</td></tr>
+      <tr><td>10-3</td><td>集合变换与分组</td><td><code>flatMap</code> 展开；<code>groupBy</code> 分组；<code>fold</code> 聚合</td><td>Qoder CN 生成变换链并评审可读性</td></tr>
+      <tr><td>10-4</td><td><code>Sequence</code> 惰性统计</td><td><code>asSequence()</code>；中间操作不执行；何时惰性反而更慢</td><td>DeepSeek 解释惰性与及时求值取舍</td></tr>
+      <tr><td>10-5</td><td>协程入门：挂起与阻塞</td><td><code>runBlocking</code> 运行；<code>suspend</code> 函数；<code>delay</code> 与 <code>Thread.sleep</code> 对比</td><td>DeepSeek 讲"挂起不是阻塞"</td></tr>
+    </tbody></table>
+    <p class="cm"><b>课堂实训</b>为第 5 章学生管理程序引入 <code>Result&lt;T&gt;</code> 统一返回结构，并用 <code>Sequence</code> 重写"万条成绩数据筛选统计"任务；学有余力的同学用协程改写统计流程。</p>
+    <p class="cm"><b>AI 加油站</b>用 DeepSeek 提问"为什么 Kotlin 不能 <code>new T()</code>？<code>out</code> 和 <code>in</code> 到底约束了什么？"；用 Qoder CN 评审泛型封装是否存在类型安全隐患，<b>人工验证</b>：必须写出 2 个能编译的型变示例。</p>
+    <p class="cm"><b>本章小结</b>泛型与协程知识地图；全书知识地图收束：语法基础 → 流程控制 → 集合 → 函数 → 面向对象 → Kotlin 特色 → 空安全 → 进阶；AI 协作三原则复盘。</p>
+    <p class="cm"><b>课后习题 + 拓展任务</b>基础：泛型语法判断 + 协程概念判断；提升：实现通用缓存容器 <code>Cache&lt;K, V&gt;</code>；拓展：设计"并发统计"程序，用 AI 生成初稿，你负责验证与纠错。</p>
+  </div>
+  </details>
+</section>
+
+<!-- ============ 六 ============ -->
+<section class="sec" id="s6">
+  <h2><span class="no">六</span>课堂实训与阶段测评设计</h2>
+  <p class="lead">不设综合实战章；学生能力验收落到每章课堂实训与两次阶段测评。</p>
+
+  <h3 class="blk">6.1 课堂实训设计规范</h3>
+  <table>
+    <tbody><tr><th style="width:130px;">要素</th><th>要求</th></tr>
+    <tr><td>题量</td><td>每章 1 道变式实训题，30–45 分钟可完成；不得重复任务实施原题</td></tr>
+    <tr><td>结构</td><td>任务卡形式：需求 → 提示 → 验收标准 → 自检清单 → AI 使用记录栏</td></tr>
+    <tr><td>验收</td><td>可观测：输出正确、无编译错误、符合命名规范、自检清单打勾</td></tr>
+    <tr><td>AI 使用</td><td>允许用 AI 提速，必须记录"问了什么、采纳了什么、改了什么"</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">6.2 阶段测评（2 次，替代综合实战）</h3>
+  <table>
+    <tbody><tr><th style="width:150px;">测评</th><th style="width:110px;">时机</th><th>考核范围与形式</th></tr>
+    <tr><td>阶段测评一</td><td>第 5 章后</td><td>机试 90 分钟：语法 + 流程控制 + 集合 + 函数，3 道编程题；开卷可用提示词模板，禁用 AI 直接生成答案</td></tr>
+    <tr><td>阶段测评二</td><td>第 10 章后</td><td>机试 120 分钟：面向对象 + Kotlin 特色 + 空安全 + 泛型，4 道编程题；含 1 道改错题</td></tr>
+  </tbody></table>
+  <div class="box green"><b>阶段 Gate：</b>测评一通过（≥60 分）方可进入面向对象部分；测评二通过（≥60 分）方可认定课程达标。未通过者提供补测题库（每章 5 题）。</div>
+</section>
+
+<!-- ============ 七 ============ -->
+<section class="sec" id="s7">
+  <h2><span class="no">七</span>岗课赛证融通设计</h2>
+  <p class="lead">把岗位要求、课程内容、技能竞赛与证书标准映射为可教学的知识点与验收点。</p>
+  <table>
+    <tbody><tr><th style="width:120px;">维度</th><th style="width:210px;">对接内容</th><th>教材中的落点</th></tr>
+    <tr><td>岗位</td><td>Java/Kotlin 后端开发工程师、移动端开发工程师（语言基础阶段）</td><td>第 1–10 章 Kotlin 语法与工程化习惯；JUnit 测试与 Git 版本管理</td></tr>
+    <tr><td>课</td><td>Kotlin 语言基础（单册 10 章 96 学时）</td><td>4 模块递进；8 段式体例统一；两次阶段测评兜底</td></tr>
+    <tr><td>赛</td><td>职业院校技能大赛"移动应用开发"赛项（语言基础模块）、程序设计类竞赛</td><td>第 3–5 章算法与集合处理；第 9 章健壮性；拓展题为竞赛预备题</td></tr>
+    <tr><td>证</td><td>1+X 移动应用开发职业技能等级证书（初级）、计算机技术与软件专业技术资格（初级）</td><td>第 2、4、6、9 章对应证书语言基础考核模块；附录提供对照表</td></tr>
+    <tr><td>思政</td><td>规范意识、数据安全、AI 诚信、工匠精神</td><td>第 1 章 AI 诚信底线；第 9 章健壮性；全册 AI 使用记录与代码规范</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============ 八 ============ -->
+<section class="sec" id="s8">
+  <h2><span class="no">八</span>考核评价方案（一学期）</h2>
+  <p class="lead">过程性评价为主，终结性评价为辅；AI 使用情况纳入诚信评价而非简单禁止。</p>
+  <table>
+    <tbody><tr><th style="width:160px;">项目</th><th style="width:80px;">权重</th><th>考核方式</th></tr>
+    <tr><td>课堂任务完成度</td><td>30%</td><td>61 个任务的代码与运行结果，按验收标准逐项打勾</td></tr>
+    <tr><td>课堂实训</td><td>15%</td><td>10 道变式任务 + 自检清单 + 运行截图</td></tr>
+    <tr><td>AI 加油站</td><td>10%</td><td>提示词模板质量 + 人工验证记录 + 版本核对结论</td></tr>
+    <tr><td>课后习题</td><td>10%</td><td>三层梯度完成情况，基础题为必做</td></tr>
+    <tr><td>阶段测评（2 次）</td><td>30%</td><td>两次机试，各 15%；按评分细则给分</td></tr>
+    <tr><td>学习态度与 AI 诚信</td><td>5%</td><td>AI 使用记录完整性；是否有未读懂直接提交行为</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============ 九 ============ -->
+<section class="sec" id="s9">
+  <h2><span class="no">九</span>配套资源与附录清单</h2>
+
+  <h3 class="blk">9.1 配套资源清单</h3>
+  <table>
+    <tbody><tr><th style="width:150px;">资源</th><th>内容与要求</th></tr>
+    <tr><td>源码包</td><td>按章分目录（第 01–10 章），每章一个 Kotlin/JVM Gradle 工程：含 <code>settings.gradle.kts</code>、<code>build.gradle.kts</code>（Kotlin 2.5.0）、<code>src/main/kotlin</code> 示例、<code>src/test/kotlin</code> JUnit 测试、<code>README.md</code></td></tr>
+    <tr><td>教学网站</td><td>与本书同步的静态教学网站：首页、章节目录、10 个章节页、课堂实训任务卡、学习提纲、资源下载、附录</td></tr>
+    <tr><td>任务卡</td><td>每任务一张：需求、步骤提示、验收标准、AI 辅助点、自检清单；可直接打印</td></tr>
+    <tr><td>教学课件</td><td>每章一套 PPT，含语法表与运行输出截图</td></tr>
+    <tr><td>题库</td><td>选择 / 判断 / 填空 / 改错 / 编程五类；按章标注难度与知识点；教师用书含答案解析</td></tr>
+    <tr><td>AI 提示词库</td><td>汇总 10 章 AI 加油站模板，按场景分类，可复制到 Qoder CN / DeepSeek</td></tr>
+    <tr><td>报错速查表</td><td>按"报错原文 → 原因 → 解决"整理 Kotlin 编译错误与 Gradle 同步错误 ≥40 条</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">9.2 附录清单（书末）</h3>
+  <table>
+    <tbody><tr><th style="width:70px;">附录</th><th style="width:190px;">标题</th><th>内容要点</th></tr>
+    <tr><td>A</td><td>Kotlin 语法速查表</td><td>变量、类型、控制流、函数、类、空安全、集合、协程核心语法一页速查</td></tr>
+    <tr><td>B</td><td>Android Studio 环境配置与快捷键</td><td>安装、Kotlin 插件、JDK 17、Gradle 9.6.0、常用快捷键、Sync 问题排查</td></tr>
+    <tr><td>C</td><td>Kotlin/JVM 工程模板说明</td><td><code>build.gradle.kts</code> 完整配置、目录结构、运行与测试命令</td></tr>
+    <tr><td>D</td><td>集合与字符串常用 API 速查</td><td>List / Set / Map 常用方法、字符串处理、正则基础</td></tr>
+    <tr><td>E</td><td>作用域函数对照表</td><td><code>let / run / apply / also / with</code> 接收者与返回值对照</td></tr>
+    <tr><td>F</td><td>Git 常用命令与提交规范</td><td>初始化、提交、回退、<code>.gitignore</code>、提交信息规范</td></tr>
+    <tr><td>G</td><td>高频报错速查表</td><td>Kotlin 编译错误、Gradle 同步失败、JDK 版本不匹配</td></tr>
+    <tr><td>H</td><td>AI 提示词模板库</td><td>10 章模板汇总 + 通用模板 + 版本核对话术</td></tr>
+    <tr><td>I</td><td>术语对照表（Kotlin / Java）</td><td>关键术语中英对照与概念差异说明</td></tr>
+    <tr><td>J</td><td>1+X 证书与课程知识点对照表</td><td>证书考核模块 ↔ 教材章节 ↔ 验收标准</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============ 十 ============ -->
+<section class="sec" id="s10">
+  <h2><span class="no">十</span>编写分工、进度与质量控制</h2>
+
+  <h3 class="blk">10.1 编写分工建议（团队协作）</h3>
+  <table>
+    <tbody><tr><th style="width:150px;">角色</th><th>职责</th><th>负责章节</th></tr>
+    <tr><td>语言基础主笔</td><td>第 1–5 章；保证 Kotlin 语法准确、示例可编译</td><td>第 1–5 章</td></tr>
+    <tr><td>面向对象主笔</td><td>第 6–10 章；保证类设计、空安全、泛型示例可运行</td><td>第 6–10 章</td></tr>
+    <tr><td>AI 内容统筹</td><td>统一 10 章 AI 加油站三件套与提示词语气；审核 AI 使用红线</td><td>全书</td></tr>
+    <tr><td>技术复核</td><td>逐章在锁定环境编译运行；核对版本与输出一致性</td><td>全书</td></tr>
+    <tr><td>网站与代码维护</td><td>维护教学网站与源码包，确保与教材章节同步</td><td>全书</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">10.2 质量控制（三审三校 + 技术复核）</h3>
+  <div class="step">
+    <div class="s"><span class="n">一审</span><div class="t">体例审查</div><div class="d">8 段式板块齐全、顺序正确；每章任务数与学时符合提纲。</div></div>
+    <div class="s"><span class="n">二审</span><div class="t">技术审查</div><div class="d">代码在 Kotlin 2.5.0 环境编译运行；JUnit 测试通过；版本与正文一致。</div></div>
+    <div class="s"><span class="n">三审</span><div class="t">教学审查</div><div class="d">任务难度递进合理；验收标准可观测；AI 加油站含验证要点；无超纲内容。</div></div>
+    <div class="s"><span class="n">技术复核 Gate</span><div class="t">逐章跑通</div><div class="d">每章代码由复核人在干净工程中独立跑通一次，签字确认后方可进入排版。</div></div>
+  </div>
+
+  <h3 class="blk">10.3 建议编写进度（倒排，以样章为 Gate）</h3>
+  <table>
+    <tbody><tr><th style="width:120px;">阶段</th><th style="width:110px;">出口标准（Gate）</th><th>工作内容</th></tr>
+    <tr><td>第 1 阶段 立项</td><td>方案确认签字</td><td>锁定技术版本、学时、单册方案；完成本提纲评审</td></tr>
+    <tr><td>第 2 阶段 样章</td><td>2 章样章通过三审</td><td>编写第 1 章、第 8 章作为语言篇与特色篇样板；统一模板与代码风格</td></tr>
+    <tr><td>第 3 阶段 初稿</td><td>10 章初稿提交</td><td>按分工并行编写；AI 内容统筹同步审核</td></tr>
+    <tr><td>第 4 阶段 复核</td><td>技术复核 100% 通过</td><td>逐章编译运行；修正版本差异与输出；补齐报错速查表</td></tr>
+    <tr><td>第 5 阶段 终稿</td><td>三校完成</td><td>文字校对、图表编号、习题答案、附录与资源包齐套</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============ 十一 ============ -->
+<section class="sec" id="s11">
+  <h2><span class="no">十一</span>修订记录与待确认事项</h2>
+
+  <h3 class="blk">11.1 修订记录</h3>
+  <table>
+    <tbody><tr><th style="width:90px;">版本</th><th style="width:110px;">日期</th><th>主要变更</th></tr>
+    <tr><td>v1.0</td><td>2026-12-06</td><td>首版：22 章 144 学时双册，含 Android 应用开发与 3 个综合实战。</td></tr>
+    <tr><td>v2.0</td><td>2026-12-06</td><td><b>按需求重构：</b>单册、96 学时、10 章；删除全部 Android 应用开发内容与综合实战章；版本升级为 Kotlin 2.5.0 / AGP 9.5.3 / Gradle 9.6.0 / JDK 17；教学工程改为 Kotlin/JVM 控制台项目；新增配套教学网站与项目代码包。</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">11.2 已确认的技术方案（作为编写强制约束）</h3>
+  <table>
+    <tbody><tr><th style="width:150px;">约束项</th><th>内容</th></tr>
+    <tr><td>教材形态</td><td>单册 10 章，96 学时，一学期完成；不分上下册</td></tr>
+    <tr><td>课程范围</td><td>仅 Kotlin 语言基础；不含 Android 应用开发；不设综合实战章</td></tr>
+    <tr><td>版本基线</td><td>Kotlin 2.5.0 · AGP 9.5.3 · Gradle 9.6.0 · JDK 17 · Android Studio Rabbit 2 · SDK Build Tools 36.0.0 · API 37</td></tr>
+    <tr><td>工程形态</td><td>Kotlin/JVM 控制台 Gradle 工程；<code>fun main()</code> 运行；JUnit 5 测试</td></tr>
+    <tr><td>AI 工具</td><td>Qoder CN（编码期）+ DeepSeek（答疑期）；每章"AI 加油站"三件套不可省略</td></tr>
+    <tr><td>章节体例</td><td>8 段式，板块名称、顺序、功能不得增删调换</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">11.3 待确认事项（不影响开工，可在样章阶段一并决定）</h3>
+  <table>
+    <tbody><tr><th style="width:48px;">序</th><th style="width:170px;">事项</th><th>建议与影响</th></tr>
+    <tr><td>1</td><td>周学时安排</td><td>建议 16 周 × 6 学时或 12 周 × 8 学时；影响实训题的课堂切分方式</td></tr>
+    <tr><td>2</td><td>第 10 章是否设为选学</td><td>当前按"选学/拓展"标注；若学时紧张可直接跳过，不影响前 9 章体系完整</td></tr>
+    <tr><td>3</td><td>JDK 版本</td><td>AGP 9.5 基线为 JDK 17；如机房统一 JDK 21，需在 <code>build.gradle.kts</code> 中同步调整 jvmToolchain</td></tr>
+    <tr><td>4</td><td>教学网站部署方式</td><td>当前提供本地静态站点；如需在线访问，可在样章完成后统一发布</td></tr>
+    <tr><td>5</td><td>源码包分发方式</td><td>当前按章分目录提供；可按需打包为 ZIP 供学生下载</td></tr>
+  </tbody></table>
+</section>
+
+<footer>
+《Kotlin编程基础》教材写作提纲 v2.0 · 生成于 2026-12-06<br>
+单册 10 章 / 96 学时 / 61 任务 · Kotlin 2.5.0 / AGP 9.5.3 · 配套教学网站与项目代码包已同步<br>
+点击"全部展开"查看 10 章完整提纲，或"打印 / 导出 PDF"用于编写组评审
+</footer>
+
+</div>
+
+<script>
+document.getElementById('toggleAll').addEventListener('click', function(){
+  var ds = document.querySelectorAll('details');
+  var openCount = Array.prototype.filter.call(ds, function(d){return d.open;}).length;
+  var shouldOpen = openCount < ds.length;
+  Array.prototype.forEach.call(ds, function(d){ d.open = shouldOpen; });
+  this.textContent = shouldOpen ? '全部收起' : '全部展开';
+});
+document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+</script>
+
+</main>
+<footer class="doc-foot">
+  <div class="doc-foot-in"><span>© 2026 Kotlin 编程基础课程教学网 · <b>李维勇</b>（liwy@njcit.cn） 版权所有</span><span>Copyright © 2026 Li Weiyong (liwy@njcit.cn). All rights reserved.</span></div>
+</footer>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="dc-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="dc-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+</svg>
+<script>
+(function () {
+  function apply() {
+    var u = /[?&]theme=(dark|light)/.exec(location.search);
+    var t = u ? u[1] : null;
+    if (!t) { try { t = localStorage.getItem('kt-theme'); } catch (e) {} }
+    document.documentElement.dataset.theme = (t === 'dark' || t === 'light') ? t : 'light';
+  }
+  apply();
+  var btn = document.getElementById('themeToggleDoc');
+  if (btn) btn.addEventListener('click', function () {
+    var d = document.documentElement.dataset.theme === 'dark';
+    document.documentElement.dataset.theme = d ? 'light' : 'dark';
+    try { localStorage.setItem('kt-theme', d ? 'light' : 'dark'); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

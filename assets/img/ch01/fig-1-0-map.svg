@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Noto Sans SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="860" height="300" fill="#ffffff"/>
+<style>
+.t{font-size:17px;fill:#222;font-weight:600}
+.s{font-size:14px;fill:#444}
+.l{font-size:13px;fill:#555}
+.k{font-size:15px;fill:#0a7d4b;font-weight:600}
+.w{font-size:14px;fill:#b3261e;font-weight:600}
+.box{fill:#eef8f2;stroke:#3DDC84;stroke-width:1.5;rx:8}
+.boxg{fill:#f5f5f5;stroke:#9aa0a6;stroke-width:1.5;rx:8}
+.boxr{fill:#fdecea;stroke:#b3261e;stroke-width:1.5;rx:8}
+.arr{stroke:#3DDC84;stroke-width:1.5;fill:none;marker-end:url(#a)}
+.arrg{stroke:#9aa0a6;stroke-width:1.5;fill:none;marker-end:url(#ag)}
+.arrr{stroke:#b3261e;stroke-width:1.5;fill:none;marker-end:url(#ar);stroke-dasharray:5 3}
+</style>
+<defs>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3DDC84"/></marker>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aa0a6"/></marker>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="20" y="30" class="t">第 1 章知识地图：从环境到第一个可运行程序</text><rect x="25" y="60" width="150" height="52" class="box"/>
+<text x="100.0" y="82" class="k" text-anchor="middle">1.1 语言定位</text>
+<text x="100.0" y="101" class="l" text-anchor="middle">Kotlin / 2.5.0</text>
+<rect x="205" y="60" width="160" height="52" class="box"/>
+<text x="285.0" y="82" class="k" text-anchor="middle">1.2 工具链关系</text>
+<text x="285.0" y="101" class="l" text-anchor="middle">JVM / Gradle / IDE</text>
+<rect x="395" y="60" width="150" height="52" class="box"/>
+<text x="470.0" y="82" class="k" text-anchor="middle">1.3 工程与入口</text>
+<text x="470.0" y="101" class="l" text-anchor="middle">main() / 目录</text>
+<rect x="575" y="60" width="160" height="52" class="box"/>
+<text x="655.0" y="82" class="k" text-anchor="middle">1.4 输出与模板</text>
+<text x="655.0" y="101" class="l" text-anchor="middle">println / ${}</text>
+<rect x="205" y="170" width="160" height="52" class="box"/>
+<text x="285.0" y="192" class="k" text-anchor="middle">1.5 版本管理</text>
+<text x="285.0" y="211" class="l" text-anchor="middle">Git / 收错本</text>
+<rect x="395" y="170" width="160" height="52" class="box"/>
+<text x="475.0" y="192" class="k" text-anchor="middle">AI 工具定位</text>
+<text x="475.0" y="211" class="l" text-anchor="middle">Qoder / DeepSeek</text>
+<path d="M175,86 L203,86" class="arr"/>
+<path d="M365,86 L393,86" class="arr"/>
+<path d="M545,86 L573,86" class="arr"/>
+<path d="M655,112 C655,150 330,140 300,168" class="arrg"/>
+<path d="M300,222 C300,250 420,250 470,222" class="arrg"/>
+<text x="30" y="262" class="l">实线：必备前置关系　　虚线：协作与支撑关系</text>
+<text x="25" y="286" class="l">元素为 6 个知识点方框；连线表示“先理解关系再建工程，先跑通再纳入版本管理”。字体 Noto Sans SC，主色 #3DDC84 配灰阶。</text>
+</svg>
