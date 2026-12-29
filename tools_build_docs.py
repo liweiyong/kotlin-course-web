@@ -190,6 +190,20 @@ def build(name, src_file, out_file, title, drop_nav=False):
     body = remap_colors(body)
 
     top = TOP.replace('__TITLE__', title)
+    # 指南页 hero：源材料为紫底蓝字，对比度不足；统一改为浅色渐变 + 深字（与母版修复口径一致）
+    guide_fix = '''/* 指南顶部可读性修复：浅底深字，覆盖源材料紫底蓝字 */
+.doc-body .hero{background:linear-gradient(135deg,#eff6ff 0%,#f5f3ff 55%,#ecfeff 100%);color:#0f172a;border-bottom:1px solid #e2e8f0;}
+.doc-body .hero .badge{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;}
+.doc-body .hero h1{color:#0f172a;}
+.doc-body .hero h2{color:#475569;}
+.doc-body .hero p.sub{color:#334155;}
+.doc-body .hero p.sub b{color:#1d4ed8;}
+.doc-body .hero .kpi{background:#fff;border:1px solid #e2e8f0;}
+.doc-body .hero .kpi b{color:#1d4ed8;}
+.doc-body .hero .kpi span{color:#475569;}
+.doc-body .hero .actions button{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;}
+.doc-body .hero .actions button:hover{background:#eff6ff;}
+''' if name == 'guide' else ''
     html = '''<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -198,6 +212,7 @@ def build(name, src_file, out_file, title, drop_nav=False):
 <title>%s</title>
 <link rel="stylesheet" href="css/docs.css" />
 <style>
+%s
 %s
 %s
 </style>
@@ -211,7 +226,7 @@ def build(name, src_file, out_file, title, drop_nav=False):
 %s
 </body>
 </html>
-''' % (title, vars_css, scoped, top, name, body, FOOT, SCRIPT)
+''' % (title, vars_css, scoped, guide_fix, top, name, body, FOOT, SCRIPT)
     open(os.path.join(DST, out_file), 'w', encoding='utf-8').write(html)
     print('built %s: html %d bytes, css %d bytes' % (out_file, len(html), len(scoped)))
 
@@ -234,8 +249,9 @@ def build_appendix():
         raw = open(f, encoding='utf-8').read()
         title = clean(re.search(r'<h1[^>]*>(.*?)</h1>', raw, re.S).group(1))
         points = [clean(x) for x in re.findall(r'<article class="kp"[^>]*>\s*<h3[^>]*>(.*?)</h3>', raw, re.S)]
-        cards.append('<section class="appendix-ch"><h3>第 %d 章 · %s</h3><ul>%s</ul></section>' %
-                     (n, title, ''.join('<li>%s</li>' % p for p in points)))
+        heading = title if title.startswith('第 %d 章' % n) else '第 %d 章 · %s' % (n, title)
+        cards.append('<section class="appendix-ch"><h3>%s</h3><ul>%s</ul></section>' %
+                     (heading, ''.join('<li>%s</li>' % p for p in points)))
         for e in re.findall(r'<div class="err"[^>]*>(.*?)</div>', raw, re.S):
             txt = clean(e)
             if txt and len(txt) < 400:
@@ -264,7 +280,34 @@ def build_appendix():
 <section class="appendix-sec"><h2>术语速查</h2><div class="kv-grid">%s</div></section>''' % (
         ''.join(cards), ''.join(errors[:40]), ''.join(snippets[:12]),
         ''.join('<div><b>%s</b><span>%s</span></div>' % t for t in terms))
-    extra_css = '''.appendix-hero{padding:30px 0 10px}.appendix-hero h1{font-size:38px;margin:10px 0}.appendix-sec{margin:34px 0}.appendix-sec h2{font-size:23px;margin-bottom:16px}.appendix-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.appendix-ch{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}.appendix-ch h3{font-size:16px;margin:0 0 10px}.appendix-ch ul{margin:0;padding-left:20px;font-size:13.5px;color:var(--text-2)}.kv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kv-grid div{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px}.kv-grid b{display:block;font-size:14px}.kv-grid span{font-size:12.5px;color:var(--text-2)}details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;margin:10px 0}summary{cursor:pointer;font-weight:650}@media(max-width:720px){.appendix-grid,.kv-grid{grid-template-columns:1fr}}'''
+    extra_css = '''
+/* 附录速查：对齐 docs.css 的 --doc-* 设计令牌，保证卡片与留白一致 */
+.doc-body[data-doc="appendix"]{padding:0 0 40px;--doc-surface:#fff;--doc-line:#e2e8f0;--doc-ink:#0f172a;--doc-ink-2:#475569;--doc-primary:#2563eb;--doc-shell:#f8fafc;}
+.doc-body[data-doc="appendix"] .appendix-hero{background:linear-gradient(135deg,#0f172a,#16264d 55%,#0e7490);color:#fff;padding:36px 48px 30px;}
+.doc-body[data-doc="appendix"] .appendix-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;color:#bfdbfe;}
+.doc-body[data-doc="appendix"] .appendix-hero h1{font-size:30px;margin:8px 0;color:#fff;}
+.doc-body[data-doc="appendix"] .appendix-hero p{font-size:14px;color:#cbd5e1;margin:0;}
+.doc-body[data-doc="appendix"] .appendix-sec{margin:0;padding:28px 48px;border-bottom:1px solid var(--doc-line);}
+.doc-body[data-doc="appendix"] .appendix-sec:last-child{border-bottom:0;}
+.doc-body[data-doc="appendix"] .appendix-sec h2{font-size:19px;margin:0 0 16px;padding-left:11px;border-left:3px solid var(--doc-primary);color:var(--doc-ink);}
+.doc-body[data-doc="appendix"] .appendix-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.doc-body[data-doc="appendix"] .appendix-ch{background:var(--doc-surface);border:1px solid var(--doc-line);border-radius:12px;padding:16px 18px;}
+.doc-body[data-doc="appendix"] .appendix-ch h3{font-size:14.5px;margin:0 0 10px;color:var(--doc-ink);}
+.doc-body[data-doc="appendix"] .appendix-ch ul{margin:0;padding-left:20px;font-size:13px;color:var(--doc-ink-2);}
+.doc-body[data-doc="appendix"] .kv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.doc-body[data-doc="appendix"] .kv-grid div{background:var(--doc-surface);border:1px solid var(--doc-line);border-radius:10px;padding:14px;}
+.doc-body[data-doc="appendix"] .kv-grid b{display:block;font-size:14px;color:var(--doc-ink);}
+.doc-body[data-doc="appendix"] .kv-grid span{font-size:12.5px;color:var(--doc-ink-2);}
+.doc-body[data-doc="appendix"] .table-wrap{overflow-x:auto;}
+.doc-body[data-doc="appendix"] .data-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.doc-body[data-doc="appendix"] .data-table th,.doc-body[data-doc="appendix"] .data-table td{border:1px solid var(--doc-line);padding:8px 10px;text-align:left;vertical-align:top;}
+.doc-body[data-doc="appendix"] .data-table th{background:var(--doc-shell);color:var(--doc-ink);}
+.doc-body[data-doc="appendix"] .data-table td{color:var(--doc-ink-2);}
+.doc-body[data-doc="appendix"] details{background:var(--doc-surface);border:1px solid var(--doc-line);border-radius:10px;padding:12px 14px;margin:10px 0;}
+.doc-body[data-doc="appendix"] summary{cursor:pointer;font-weight:650;color:var(--doc-ink);}
+.doc-body[data-doc="appendix"] pre{background:var(--doc-shell);border:1px solid var(--doc-line);border-radius:8px;padding:12px;overflow-x:auto;font-size:12.5px;}
+@media(max-width:720px){.doc-body[data-doc="appendix"] .appendix-hero,.doc-body[data-doc="appendix"] .appendix-sec{padding-left:20px;padding-right:20px}.doc-body[data-doc="appendix"] .appendix-grid,.doc-body[data-doc="appendix"] .kv-grid{grid-template-columns:1fr}}
+'''
     shell = '''<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>附录速查 · Kotlin 编程基础</title><link rel="stylesheet" href="css/docs.css"><style>%s</style></head><body>%s<main class="doc-body" data-doc="appendix">%s</main>%s%s</body></html>''' % (extra_css, TOP.replace('__TITLE__', '附录速查 · Kotlin 编程基础'), body, FOOT, SCRIPT)
     open(os.path.join(DST, 'appendix.html'), 'w', encoding='utf-8').write(shell)
     print('built appendix.html')
@@ -298,7 +341,28 @@ def build_source():
         for n in range(1, 11):
             z.write(os.path.join(dst_dir, 'ch%02d.zip' % n), 'ch%02d.zip' % n)
     body = '''<div class="source-hero"><span class="eyebrow">SOURCE CODE</span><h1>10 章配套源码</h1><p>每章一个完整 Gradle 工程，含 Kotlin 主代码与 JUnit 测试；已排除 .gradle、build 等本地构建产物。</p><a class="btn btn-primary" href="assets/src/Kotlin-programming-all-code.zip" download>下载全书总包</a></div><div class="source-list">%s</div><section class="source-help"><h2>使用方式</h2><ol><li>下载并解压章节 ZIP。</li><li>用 Android Studio 选择对应章节目录打开工程。</li><li>等待 Gradle Sync 完成，确认 JDK 17 与 Kotlin 2.5.0。</li><li>主代码位于 <code>src/main/kotlin</code>，测试位于 <code>src/test/kotlin</code>。</li></ol></section>''' % ''.join(items)
-    css = '''.source-hero{padding:30px 0}.source-hero h1{font-size:38px;margin:10px 0}.source-list{display:grid;gap:12px;margin:24px 0}.source-card{display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;transition:transform .2s,border-color .2s}.source-card:hover{transform:translateY(-3px);border-color:var(--primary)}.source-no{font-size:26px;font-weight:800;color:var(--primary);min-width:44px}.source-card h3{font-size:17px;margin:0 0 4px}.source-card p{font-size:13px;margin:0}.source-card svg{margin-left:auto;color:var(--primary)}.source-help{background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:30px}.source-help h2{margin-top:0;font-size:21px}.source-help li{margin:8px 0;color:var(--text-2)}@media(max-width:640px){.source-card{align-items:flex-start}.source-no{min-width:34px;font-size:22px}}'''
+    css = '''
+/* 配套源码：对齐 docs.css 的 --doc-* 令牌，并约束下载图标尺寸 */
+.doc-body[data-doc="source"]{padding:0 0 40px;--doc-surface:#fff;--doc-line:#e2e8f0;--doc-ink:#0f172a;--doc-ink-2:#475569;--doc-primary:#2563eb;--doc-shell:#f8fafc;}
+.doc-body[data-doc="source"] .source-hero{background:linear-gradient(135deg,#0f172a,#16264d 55%,#0e7490);color:#fff;padding:36px 48px 30px;}
+.doc-body[data-doc="source"] .source-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;color:#bfdbfe;}
+.doc-body[data-doc="source"] .source-hero h1{font-size:30px;margin:8px 0;color:#fff;}
+.doc-body[data-doc="source"] .source-hero p{font-size:14px;color:#cbd5e1;margin:0 0 18px;}
+.doc-body[data-doc="source"] .source-hero .btn-primary{display:inline-block;background:#2563eb;color:#fff;padding:9px 18px;border-radius:9px;font-size:13.5px;font-weight:650;transition:background .2s;}
+.doc-body[data-doc="source"] .source-hero .btn-primary:hover{background:#1d4ed8;}
+.doc-body[data-doc="source"] .source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:28px 48px;}
+.doc-body[data-doc="source"] .source-card{display:flex;align-items:center;gap:14px;background:var(--doc-surface);border:1px solid var(--doc-line);border-radius:12px;padding:16px 18px;transition:transform .2s,border-color .2s,box-shadow .2s;}
+.doc-body[data-doc="source"] .source-card:hover{transform:translateY(-3px);border-color:#bfdbfe;box-shadow:0 10px 24px rgba(15,23,42,.08);}
+.doc-body[data-doc="source"] .source-no{font-size:22px;font-weight:800;color:var(--doc-primary);min-width:38px;}
+.doc-body[data-doc="source"] .source-card h3{font-size:15px;margin:0 0 4px;color:var(--doc-ink);}
+.doc-body[data-doc="source"] .source-card p{font-size:12px;margin:0;color:var(--doc-ink-2);}
+.doc-body[data-doc="source"] .source-card svg{width:20px;height:20px;flex:none;margin-left:auto;color:var(--doc-primary);}
+.doc-body[data-doc="source"] .source-help{margin:0 48px;background:var(--doc-shell);border:1px solid var(--doc-line);border-radius:12px;padding:20px 24px;}
+.doc-body[data-doc="source"] .source-help h2{margin:0 0 10px;font-size:18px;color:var(--doc-ink);}
+.doc-body[data-doc="source"] .source-help li{margin:8px 0;font-size:13px;color:var(--doc-ink-2);}
+.doc-body[data-doc="source"] .source-help code{background:var(--doc-surface);border:1px solid var(--doc-line);border-radius:4px;padding:1px 5px;font-size:12px;}
+@media(max-width:720px){.doc-body[data-doc="source"] .source-hero{padding:28px 20px}.doc-body[data-doc="source"] .source-list,.doc-body[data-doc="source"] .source-help{margin:0;padding-left:20px;padding-right:20px}.doc-body[data-doc="source"] .source-list{grid-template-columns:1fr}.doc-body[data-doc="source"] .source-card{align-items:flex-start}.doc-body[data-doc="source"] .source-no{min-width:32px;font-size:20px}}
+'''
     shell = '''<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>配套源码 · Kotlin 编程基础</title><link rel="stylesheet" href="css/docs.css"><style>%s</style></head><body>%s<main class="doc-body" data-doc="source">%s</main>%s%s</body></html>''' % (css, TOP.replace('__TITLE__', '配套源码 · Kotlin 编程基础'), body, FOOT, SCRIPT)
     open(os.path.join(DST, 'source.html'), 'w', encoding='utf-8').write(shell)
     print('built source.html and 11 zip packages')
